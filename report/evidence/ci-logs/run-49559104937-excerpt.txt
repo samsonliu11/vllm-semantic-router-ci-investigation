@@ -1,0 +1,13 @@
+# gh run view 49559104937 --repo vllm-project/semantic-router --log-failed  (excerpt: checkout and failing test)
+2026-12-15T14:11:30.7814443Z HEAD is now at 545f749 Merge 905e058a7b4d23abbc81fc617c311289cdf9434b into dc3768ecbaf1f697bdea243eb0342abc50261cae
+2026-12-15T14:11:32.3951904Z go version go1.25.14 linux/amd64
+2026-12-15T14:19:48.7179950Z === RUN   TestAReplayRunLinksItsRoutingMemory
+2026-12-15T14:19:48.7180379Z     router_routing_memory_turns_test.go:146: 
+2026-12-15T14:19:48.7181263Z         	Error Trace:	/home/runner/work/semantic-router/semantic-router/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+2026-12-15T14:19:48.7182328Z         	Error:      	Should NOT be empty, but was []
+2026-12-15T14:19:48.7182757Z         	Test:       	TestAReplayRunLinksItsRoutingMemory
+2026-12-15T14:19:48.7183152Z --- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+2026-12-15T14:19:48.7183489Z FAIL
+2026-12-15T14:19:48.7183911Z FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	123.258s
+2026-12-15T14:19:48.7184222Z 
+2026-12-15T14:19:48.7184732Z Core test selection (shadow): 8 of 120 packages selected. Fallback: none. Failures outside the selection: none (incomplete comparison: the run did not finish).

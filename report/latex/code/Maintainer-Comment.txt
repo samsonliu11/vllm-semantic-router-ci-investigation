@@ -1,0 +1,15 @@
+The Router Contracts failure on this PR does not appear to be caused by its changes. `TestAReplayRunLinksItsRoutingMemory` (`pkg/extproc/router_routing_memory_turns_test.go:146`) also fails on `main` from e1e19724c (#8994) onward, deterministically under the conditions I tested.
+
+- PR #8912 added the test. It reads the runs list through the bare `/api/v1/observability/replays/runs` endpoint, using the `newDisplayRunRouter` fixture, whose records are timestamped 2026-11-16 09:00:00 to 09:00:21 UTC.
+- PR #8994 made that endpoint default to a 24-hour window and moved the other tests with older fixtures to `replayRunsEver` (`?since=3650d`, an explicit 3650-day window). Its CI ran on a merge commit created before #8912 merged (78c5ac608 = 037477309 into c576166e3), so the two changes were first combined on `main`.
+
+Local results (macOS, Go 1.25.14, `SR_TEST_MODE=true`, targeted test only):
+
+- 1a8d73d94 (just before #8994): 20/20 pass
+- e1e19724c (this PR's CI base, unmodified): 0/30 pass
+- 1fbd975a5 (this PR's CI merge commit): 0/30 pass
+- 12de3aa74 (`main` at the time): 0/15 pass
+
+`pkg/extproc` has no build or test dependency on `pkg/dsl` (`go list -deps -test ./pkg/extproc`), which is the only package this PR changes. The same failure appears in runs 49551219067 and 49559104937 (merge queue, #8581), 49560943897 (#9017) and 49560531499 (#9014).
+
+A one-line, test-only fix is to request `replayRunsEver` on line 145, as #8994 did for the other tests. Locally on macOS it makes the test pass 20/20 on both e1e19724c and 12de3aa74, and the RoutingMemory/ReplayRun tests in `pkg/extproc` pass 33/33; it has not been run in Linux CI. I can open it as a separate `[Test]` PR if that helps. Could this PR's Router Contracts job be re-run once a fix is on `main`?

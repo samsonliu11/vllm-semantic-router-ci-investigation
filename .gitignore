@@ -1,0 +1,7 @@
+# Local system and editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+# Build artifacts (published report PDF is tracked)
+/report/latex/build/

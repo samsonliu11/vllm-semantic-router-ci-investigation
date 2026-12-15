@@ -1,0 +1,160 @@
+%----------------------------------------
+% technicalReportStyle.tex
+%
+% Adapted from technicalReportStyle.tex of the NorLab technical report
+% template: https://github.com/norlab-ulaval/template-technicalReport
+% (commit 44052b8b261759cbc19d536acdb0114f7a4c0a34).
+% Copyright (c) 2018 Northern Robotics Laboratory. MIT License; see LICENSE.
+%
+% Changes made for report SR-CI-9011:
+%  - Removed the institutional logos from the title-page header and the
+%    institutional postal address from the author block, so that the report
+%    does not suggest an affiliation with the template's authors.
+%  - Title block: added a subtitle, GitHub handle, affiliation, a report
+%    information table and a disclaimer; the version table is kept.
+%  - Headers: the report identifier is shown on the right of every page.
+%  - PDF metadata: report-specific title, author, subject and keywords;
+%    darker link colours, for legibility in print.
+%  - The title-block tables use tabularx instead of tabu. tabu v2.9 as
+%    shipped in TeX Live 2026 stops with "Undefined control sequence"
+%    (\tabu@naturalX@save) in \tabu@cleanup, also when the unmodified
+%    template is compiled. tabularx gives the same X-column layout.
+% The page geometry, section font, caption style, footer page numbering
+% (n/N) and footnote placement are those of the original template.
+%----------------------------------------
+
+%----------------------------------------
+% Page style
+
+% Set the page size
+\addtolength{\hoffset}{-0.75in} \addtolength{\voffset}{-0.75in}
+\setlength{\textwidth}{7in} \setlength{\textheight}{8.25in}
+\setlength{\headheight}{0.6in}
+\setlength{\headsep}{0.2in}
+
+\setlength{\footskip}{40pt}
+\setlength{\fboxsep}{12pt}
+
+% Set the paragraph skip
+\setlength{\parskip}{3pt}
+
+% Access to a counter for the number of pages
+\usepackage{lastpage}
+
+% To allow text justify on the right
+\usepackage{ragged2e}
+
+%----------------------------------------
+% Title style
+\usepackage{tabularx}
+
+\newcommand{\makeCustomTitle}
+{
+\begin{center}
+\LARGE{\textbf{\reportTitle{}}}
+\\
+\vspace{4pt}
+\large{\reportSubtitle{}}
+\\
+\vspace{8pt}
+\normalsize{\reportAuthors{} (\reportGitHub{})}
+\\
+\reportAffiliation{}
+\\
+\reportDate{}
+\end{center}
+\begin{flushright}
+\footnotesize{
+\begin{tabularx}{\linewidth}{ccX}
+\toprule
+\emph{Version} & \emph{Date} & \emph{Comments} \\
+\midrule
+\reportVersions{} \\
+\bottomrule
+\end{tabularx}
+}
+\end{flushright}
+\vspace{-4pt}
+\begin{flushleft}
+\footnotesize{
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\emph{Item} & \emph{Value} \\
+\midrule
+\reportInformation{} \\
+\bottomrule
+\end{tabularx}
+}
+\end{flushleft}
+\vspace{-2pt}
+{\footnotesize\itshape \reportDisclaimer{}\par}
+}
+
+%----------------------------------------
+% Section style
+\usepackage{sectsty}
+
+% Set the section labeling font
+\allsectionsfont{\textsf\bfseries}
+
+%----------------------------------------
+% Caption style
+\usepackage[font=small, labelfont=bf, skip=5pt]{caption}
+
+%----------------------------------------
+% header style
+\usepackage{fancyhdr}
+
+% Define the title page style
+\fancypagestyle{titlePage}{%
+\fancyhf{}%
+
+\fancyhead[L]{\reportID{}}
+\fancyhead[C]{\textsc{Technical Report}}
+\fancyhead[R]{\reportDate{}}
+\fancyfoot[C]{\thepage/\pageref*{LastPage}}
+
+\renewcommand{\headrulewidth}{0.1pt}
+\renewcommand{\footrulewidth}{0.2pt}
+}
+
+% Define the page style for the other pages
+\fancypagestyle{plain}{%
+\fancyhf{}
+\fancyhead[L]{\reportTitle{}}
+\fancyhead[R]{\reportID{}}
+\fancyfoot[C]{\thepage/\pageref*{LastPage}}
+\renewcommand{\headrulewidth}{0.1pt}
+\renewcommand{\footrulewidth}{0.1pt}
+}
+
+% Set the page style for all the document except the first page
+\pagestyle{plain}
+
+%----------------------------------------
+% footnote style
+\usepackage{fnpos}
+% Fix the footnotes location
+\makeFNbottom \makeFNbelow
+
+% ---------------------------------------------------------------
+% Author
+
+\author{\reportAuthors{} \\
+       \reportAffiliation{} \\
+}
+
+% ---------------------------------------------------------------
+% PDF setup
+\definecolor{reportLinkColor}{RGB}{150,25,25}
+\definecolor{reportUrlColor}{RGB}{0,82,140}
+\hypersetup{%
+    pdftitle={\reportTitle},
+    pdfauthor={\reportAuthors},
+    pdfkeywords={continuous integration, regression analysis, Go, test fixtures, replay runs, vLLM Semantic Router},
+    pdfsubject={\reportSubtitle},
+    pdfstartview={},
+    urlcolor=reportUrlColor,
+    linkcolor=reportLinkColor,
+    citecolor=reportLinkColor,
+}%

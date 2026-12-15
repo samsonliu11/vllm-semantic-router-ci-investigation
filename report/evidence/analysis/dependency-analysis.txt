@@ -1,0 +1,19 @@
+## go list -deps -test ./pkg/extproc | grep pkg/dsl
+## direct imports of pkg/dsl by pkg/extproc (incl. tests)
+(none direct)
+## import path from extproc to pkg/dsl
+
+## Revision: 1fbd975a52179cc97dd19426505c7af2a44e7650 (CI merge commit), go version go1.25.14 darwin/amd64
+$ go list -deps -test ./pkg/extproc | grep -c .
+770
+$ go list -deps -test ./pkg/extproc | grep '/pkg/dsl'
+(exit 1 : 1 = no match)
+$ go list -f '{{.ImportPath}}: {{join .Imports " "}} {{join .TestImports " "}} {{join .XTestImports " "}}' ./pkg/extproc | tr ' ' '
+' | grep -c '/pkg/dsl'
+0
+## Packages in the module whose build or test dependencies include pkg/dsl:
+pkg/dsl.test
+pkg/dsl/editor
+pkg/dsl/editor.test
+pkg/nlgen
+pkg/nlgen.test

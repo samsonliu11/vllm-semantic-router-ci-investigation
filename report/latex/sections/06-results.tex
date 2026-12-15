@@ -1,0 +1,95 @@
+% ---------------------------------------------------------------
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Failure output}
+The local failure on the unmodified CI base (\autoref{lst:localfail}) and the CI failure (\autoref{lst:cifail}) report the same assertion, line and message.
+In the local output, the absolute worktree path is redacted as \code{<worktree:base>} (\autoref{sec:provenance}).
+
+\keeplisting[style=terminal,
+  caption={Local run on \texttt{e1e19724c} (\texttt{evidence/local-runs/targeted\_base.txt}).},
+  label=lst:localfail]{code/local-failure-e1e19724c.txt}
+
+\keeplisting[style=terminal,
+  caption={CI job 152581869335, log lines 1062--1069, with the job, step and timestamp prefixes removed.},
+  label=lst:cifail]{code/ci-failure-run49555678529.txt}
+
+\subsection{Repeated targeted tests}
+\autoref{tab:targeted} preserves every recorded result.
+Each failure is the assertion on line~146.
+
+\begingroup\small
+\begin{longtable}{@{}L{0.24}L{0.28}L{0.32}L{0.16}@{}}
+\caption{Targeted runs of \texttt{TestAReplayRunLinksItsRoutingMemory}.}\label{tab:targeted}\\
+\toprule
+\emph{Revision} & \emph{Series A ($N=10$)} & \emph{Series B} & \emph{Passes / runs} \\
+\midrule
+\endfirsthead
+\toprule
+\emph{Revision} & \emph{Series A ($N=10$)} & \emph{Series B} & \emph{Passes / runs} \\
+\midrule
+\endhead
+\cPre{}, before \pr{8994} & 10 \pass{}, 0 \fail{}; exit 0 & 10 \pass{}, 0 \fail{}; exit 0 ($N=10$) & \textbf{20 / 20} \\*
+\cBase{}, CI base & 0 \pass{}, 10 \fail{}; exit 1 & 0 \pass{}, 20 \fail{} ($N=20$) & \textbf{0 / 30} \\*
+\cMerge{}, CI merge commit & 0 \pass{}, 10 \fail{}; exit 1 & 0 \pass{}, 20 \fail{} ($N=20$) & \textbf{0 / 30} \\*
+\cMain{}, upstream \code{main} & 0 \pass{}, 10 \fail{}; exit 1 & 0 \pass{}, 5 \fail{}; exit 1 ($N=5$) & \textbf{0 / 15} \\*
+\bottomrule
+\end{longtable}
+\endgroup
+
+\noindent In addition, single runs ($N = 1$) on \sha{e1e19724c} and \sha{1fbd975a5} failed with exit status~1 (package times \qty{4.397}{\second} and \qty{6.193}{\second}).
+
+\subsection{Whole package and test order}
+\autoref{tab:package} lists the result of each whole-package run; every run exited with status~1.
+In every run exactly two tests failed: \code{TestAReplayRunLinksItsRoutingMemory} and \code{TestFallbackHTTPDispatchTrustsTheBackendCA}.
+
+\begingroup\small
+\begin{longtable}{@{}L{0.26}L{0.37}L{0.37}@{}}
+\caption{Whole-package runs of \texttt{./pkg/extproc}.}\label{tab:package}\\
+\toprule
+\emph{Order} & \texttt{e1e19724c} \emph{(CI base)} & \texttt{1fbd975a5} \emph{(CI merge commit)} \\
+\midrule
+\endfirsthead
+\toprule
+\emph{Order} & \texttt{e1e19724c} \emph{(CI base)} & \texttt{1fbd975a5} \emph{(CI merge commit)} \\
+\midrule
+\endhead
+Default & \fail{}: the two tests (\qty{372.0}{\second}) & \fail{}: the same two tests (\qty{224.3}{\second}) \\*
+\code{-shuffle=1} & \fail{}: the same two tests & \fail{}: the same two tests \\*
+\code{-shuffle=42} & \fail{}: the same two tests & \fail{}: the same two tests \\*
+\code{-shuffle=1734270000} & \fail{}: the same two tests & \fail{}: the same two tests \\*
+\bottomrule
+\end{longtable}
+\endgroup
+
+In every order the failing set is identical on both revisions.
+\code{TestFallbackHTTPDispatchTrustsTheBackendCA/system_roots} is a macOS-specific failure.
+It expects \code{x509.UnknownAuthorityError}, but the macOS platform verifier returns \code{tls.CertificateVerificationError}.
+It does not fail in the Linux CI job and is outside the scope of this report.
+
+% Table 8 is not split, so keep its heading with it.
+\needspace{16\baselineskip}
+\subsection{Proposed fix}
+\begingroup\small
+\begin{longtable}{@{}L{0.14}L{0.54}L{0.32}@{}}
+\caption{Verification of the proposed fix (local, macOS).}\label{tab:fixresults}\\
+\toprule
+\emph{Revision} & \emph{Check} & \emph{Result} \\
+\midrule
+\endfirsthead
+\toprule
+\emph{Revision} & \emph{Check} & \emph{Result} \\
+\midrule
+\endhead
+\sha{e1e19724c} & Targeted test, $N = 20$ & 20 \pass{}, 0 \fail{}; exit 0 \\*
+\sha{e1e19724c} & \code{-run 'RoutingMemory|ReplayRun|ReplayRuns' -v} & 33 \pass{}, 0 \fail{}; exit 0 \\*
+\sha{e1e19724c} & \code{go vet ./pkg/extproc} & exit 0 \\*
+\sha{12de3aa74} & \code{git apply --check}, then \code{git apply} & exit 0, exit 0 \\*
+\sha{12de3aa74} & Targeted test, $N = 20$ & 20 \pass{}, 0 \fail{}; exit 0 \\*
+\sha{12de3aa74} & \code{-run 'RoutingMemory|ReplayRun|ReplayRuns' -v} & 33 \pass{}, 0 \fail{}; exit 0 \\*
+\sha{12de3aa74} & \code{gofmt -l} on the changed file; \code{go vet ./pkg/extproc} & no file listed; exit 0 \\*
+\bottomrule
+\end{longtable}
+\endgroup
+
+\noindent \code{gofmt} was recorded on \sha{12de3aa74} only; the patched file is identical on both revisions.

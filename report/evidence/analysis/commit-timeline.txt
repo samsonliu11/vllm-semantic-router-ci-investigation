@@ -1,0 +1,55 @@
+# Commit and merge timeline (git and GitHub API, queried 2026-12-15)
+
+## upstream/main, oldest first, from 5279caf45
+bec5b20ad0b86dab4fd130f6b0aa045bedc26ee3  2026-12-15T19:49:15+08:00  [Feature] Routing-memory API: each session's client protocol, each turn's failover, held tool requests and unscored reason, and the
+e31a06d76dbaa04f1d6f5e3d115c7a15c2338ff1  2026-12-15T12:48:52+00:00  [Bug] Point confidence calibration artifacts at escalate.accept.confidence.gte (#8931)
+1a8d73d94083c0011cad76a4eff4342aaed25dcd  2026-12-15T13:05:32+00:00  Fix backward pagination for vector store listings (#8963)
+e1e19724c35e854b1c4e2bc73d0f831c0f7d4857  2026-12-15T21:27:54+08:00  [Bug] Replay runs list: serve the last finished scan, refresh it in the background, and default to the last 24 h (#8994)
+dc3768ecbaf1f697bdea243eb0342abc50261cae  2026-12-15T22:08:10+08:00  [Bug] Dashboard Sessions: send the runs list a window, look sessions up over 30 days, and show when its scan refreshed (#9010)
+12de3aa741ae8e90b40cf8bb6afaf5b11bf46580  2026-12-15T22:26:12+08:00  [Feature] Identify Antigravity (agy) requests: harness, session and subagents from its own conversation ids (#9003)
+
+## Ancestry checks
+5279caf45  contains bec5b20ad (#8912, adds the test): no
+5279caf45  contains e1e19724c (#8994, 24 h default):   no
+1a8d73d94  contains bec5b20ad (#8912, adds the test): yes
+1a8d73d94  contains e1e19724c (#8994, 24 h default):   no
+e1e19724c  contains bec5b20ad (#8912, adds the test): yes
+e1e19724c  contains e1e19724c (#8994, 24 h default):   yes
+1fbd975a5  contains bec5b20ad (#8912, adds the test): yes
+1fbd975a5  contains e1e19724c (#8994, 24 h default):   yes
+12de3aa74  contains bec5b20ad (#8912, adds the test): yes
+12de3aa74  contains e1e19724c (#8994, 24 h default):   yes
+c576166e3  contains bec5b20ad (#8912, adds the test): no
+c576166e3  contains e1e19724c (#8994, 24 h default):   no
+
+## PR merge times (gh pr view)
+#8912 state=MERGED created=2026-12-14T07:01:53Z merged=2026-12-15T11:49:16Z head=469246528ae4305dc477de044a29175c24edcddf baseRefOid=87f3ebf9a329be124b7dbf971fe32eae0da8101b
+#8994 state=MERGED created=2026-12-15T09:20:28Z merged=2026-12-15T13:27:55Z head=037477309c05380e6b3383fa45b382c65503edf3 baseRefOid=c576166e3e205b71f03ec8cb8894e4b5412bf988
+#9011 state=OPEN created=2026-12-15T13:51:25Z merged=null head=0ba5e1e5cb7f6d1c4c0abd9ddfd816ac73cba7c9 baseRefOid=e1e19724c35e854b1c4e2bc73d0f831c0f7d4857
+
+## #8994 'Pull Request' workflow runs (gh run list)
+49527905064 head=037477309 success 2026-12-15T11:18:55Z https://github.com/vllm-project/semantic-router/actions/runs/49527905064
+49521732258 head=0007a1431 cancelled 2026-12-15T10:44:18Z https://github.com/vllm-project/semantic-router/actions/runs/49521732258
+49506612893 head=9908d5cf6 failure 2026-12-15T09:20:32Z https://github.com/vllm-project/semantic-router/actions/runs/49506612893
+
+## Merge commit tested by #8994's last successful run 49527905064 (checkout step)
+2026-12-15T13:01:27.9138256Z HEAD is now at 78c5ac608 Merge 037477309c05380e6b3383fa45b382c65503edf3 into c576166e3e205b71f03ec8cb8894e4b5412bf988
+
+## Merge commit tested by #9011 run 49555678529 (checkout step)
+2026-12-15T13:52:28.8670943Z HEAD is now at 1fbd975 Merge 0ba5e1e5cb7f6d1c4c0abd9ddfd816ac73cba7c9 into e1e19724c35e854b1c4e2bc73d0f831c0f7d4857
+1fbd975a5 parents: e1e19724c35e854b1c4e2bc73d0f831c0f7d4857 0ba5e1e5cb7f6d1c4c0abd9ddfd816ac73cba7c9
+
+## Files changed by the CI merge commit relative to the CI base
+ src/semantic-router/pkg/dsl/ast.go                 |  15 +-
+ src/semantic-router/pkg/dsl/ast_json.go            |  38 ++--
+ src/semantic-router/pkg/dsl/compiler_routes.go     |   6 +
+ src/semantic-router/pkg/dsl/decompiler_convert.go  |  31 +--
+ .../pkg/dsl/decompiler_decisions.go                |   8 +-
+ .../dsl/model_ref_reasoning_description_test.go    | 219 +++++++++++++++++++++
+ src/semantic-router/pkg/dsl/parser.go              |   4 +
+ .../pkg/dsl/reference_config_roundtrip_test.go     |  30 +++
+ 8 files changed, 312 insertions(+), 39 deletions(-)
+
+## Run 49527905064 attempt details (gh api repos/vllm-project/semantic-router/actions/runs/49527905064)
+run_attempt=2 created_at=2026-12-15T11:18:55Z run_started_at=2026-12-15T13:01:03Z updated_at=2026-12-15T13:26:31Z head_sha=037477309c05380e6b3383fa45b382c65503edf3 conclusion=success
+Attempt 2 started after #8912 merged (11:49:16Z) but checked out the run's original merge commit 78c5ac608 (037477309 into c576166e3); c576166e3 does not contain bec5b20ad.

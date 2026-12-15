@@ -1,0 +1,8 @@
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+    router_routing_memory_turns_test.go:146: 
+        	Error Trace:	/home/runner/work/semantic-router/semantic-router/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+        	Error:      	Should NOT be empty, but was []
+        	Test:       	TestAReplayRunLinksItsRoutingMemory
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+FAIL
+FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	122.752s

@@ -1,0 +1,22 @@
+% ---------------------------------------------------------------
+\section{Conclusion and Recommended Action}
+\label{sec:conclusion}
+
+The Router Contracts failure of \pr{9011} is reproduced on the unmodified upstream base and on \code{main}.
+It is absent immediately before \pr{8994}, and it is explained by the combination of the test from \pr{8912} with the \qty{24}{\hour} default window from \pr{8994}.
+Under the tested conditions it is deterministic.
+The code changed by \pr{9011} is not part of the \code{pkg/extproc} test build, and unrelated pull requests fail in the same way.
+
+\begin{enumerate}
+\item \textbf{\pr{9011}.}
+  No changes to \pr{9011}, and in particular no DSL changes, are indicated to resolve this specific CI failure.
+\item \textbf{Upstream fix.}
+  Resolve the regression separately from \pr{9011}, with the one-line test change of \autoref{sec:fix}.
+  A maintainer can apply it, or it can be submitted as its own \code{[Test]} pull request.
+  It should then be confirmed in Linux CI, which this report could not do.
+\item \textbf{Re-run.}
+  Once the fix is on \code{main}, re-run the Router Contracts job of \pr{9011} against an updated base.
+  The other checks of \pr{9011} (Source Quality, Security, Dashboard) passed.
+\end{enumerate}
+
+\ref{app:comment} contains a comment for the pull request that summarises these points.

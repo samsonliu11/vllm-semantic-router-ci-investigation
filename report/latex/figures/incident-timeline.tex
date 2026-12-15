@@ -1,0 +1,54 @@
+% Incident timeline, 2026-12-15 (UTC). x unit: one hour from 11:00 UTC.
+\begin{tikzpicture}[x=4.3cm, y=1cm, font=\scriptsize,
+  lblAbove/.style={anchor=south west, align=left, text width=3.45cm, inner sep=1.5pt},
+  lblBelow/.style={anchor=north west, align=left, text width=3.45cm, inner sep=1.5pt},
+  lblAboveLeft/.style={anchor=south east, align=right, text width=3.45cm, inner sep=1.5pt},
+  stem/.style={draw=black!40, line width=0.4pt},
+  merge/.style={shape=rectangle, fill=black, minimum size=5pt, inner sep=0pt},
+  ciPass/.style={shape=circle, draw=reportUrlColor, fill=white, line width=0.9pt, minimum size=5.5pt, inner sep=0pt},
+  ciFail/.style={shape=circle, fill=diffRemoved, minimum size=5.5pt, inner sep=0pt}]
+
+  % axis (hour labels are drawn last, over the stems)
+  \draw[line width=0.6pt, -{Latex[length=2mm]}] (-0.05,0) -- (3.6,0);
+  \foreach \h in {0,1,2,3}{\draw (\h,0.07) -- (\h,-0.07);}
+
+  % 11:18:55  #8994 run 49527905064, attempt 1, on 78c5ac608
+  \draw[stem] (0.3153,0) -- (0.3153,2.0);
+  \node[lblAbove] at (0.3053,2.0) {\textbf{11:18:55}\enspace \#8994 CI run 49527905064 starts on merge commit 78c5ac608, which does not contain \#8912};
+  \node[ciPass] at (0.3153,0) {};
+
+  % 11:27:52 - 11:38:48  attempt 1 Router Contracts job
+  \draw[reportUrlColor, line width=2.4pt] (0.4644,0) -- (0.6467,0);
+  \draw[stem] (0.5556,0) -- (0.5556,-0.95);
+  \node[lblBelow] at (0.5456,-0.95) {\textbf{11:27:52--11:38:48}\\ Attempt~1 Router Contracts job passes};
+
+  % 11:49:16  #8912 merged
+  \draw[stem] (0.8211,0) -- (0.8211,0.9);
+  \node[lblAbove] at (0.8111,0.9) {\textbf{11:49:16}\enspace \#8912 merged as bec5b20ad; adds the test};
+  \node[merge] at (0.8211,0) {};
+
+  % 13:01:03  attempt 2
+  \draw[stem] (2.0175,0) -- (2.0175,-0.95);
+  \node[lblBelow] at (2.0075,-0.95) {\textbf{13:01:03}\enspace Attempt~2 re-runs the same 78c5ac608; run succeeds};
+  \node[ciPass] at (2.0175,0) {};
+
+  % 13:27:55  #8994 merged
+  \draw[stem] (2.4653,0) -- (2.4653,0.9);
+  \node[lblAboveLeft] at (2.4753,0.9) {\textbf{13:27:55}\enspace \#8994 merged as e1e19724c: the test and the 24\,h default are first combined};
+  \node[merge] at (2.4653,0) {};
+
+  % 13:48:46  first observed failure (merge queue, #8581)
+  \draw[stem] (2.8128,0) -- (2.8128,0.9);
+  \node[lblAbove] at (2.8028,0.9) {\textbf{13:48:46}\enspace First observed failure: merge-queue run 49551219067};
+  \node[ciFail] at (2.8128,0) {};
+
+  % 14:00:45  #9011 job fails
+  \draw[stem] (2.9958,0) -- (2.9958,-0.95);
+  \node[lblBelow] at (2.9858,-0.95) {\textbf{14:00:45}\enspace \#9011 run 49555678529: the test fails};
+  \node[ciFail] at (2.9958,0) {};
+
+  % hour labels
+  \foreach \h/\t in {0/11:00, 1/12:00, 2/13:00, 3/14:00}{
+    \node[below=1pt, text=black!60, fill=white, inner sep=1pt] at (\h,-0.07) {\t};
+  }
+\end{tikzpicture}

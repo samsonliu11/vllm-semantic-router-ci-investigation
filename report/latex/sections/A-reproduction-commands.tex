@@ -1,0 +1,52 @@
+% ---------------------------------------------------------------
+\section{Reproduction Commands}
+\label{app:repro}
+
+These are the commands used, run from a clone of \code{vllm-project/semantic-router} with the revisions of \autoref{tab:revisions} fetched.
+Directory names are examples.
+\cMerge{} is GitHub's merge commit for \pr{9011}, fetched from \code{refs/pull/9011/merge} at the time of investigation.
+That ref moves when the base branch changes.
+If the commit can no longer be fetched, merging \sha{0ba5e1e5c} into \sha{e1e19724c} locally should produce the same tree, but a different commit hash.
+
+\begin{lstlisting}[style=shell, caption={Reproducing the failure, the controls and the fix.}, label=lst:repro]
+# One detached worktree per revision, outside the working tree
+git fetch origin pull/9011/merge
+git worktree add --detach ../wt-pre8994 1a8d73d94083c0011cad76a4eff4342aaed25dcd
+git worktree add --detach ../wt-base    e1e19724c35e854b1c4e2bc73d0f831c0f7d4857
+git worktree add --detach ../wt-merge   1fbd975a52179cc97dd19426505c7af2a44e7650
+git worktree add --detach ../wt-main    12de3aa741ae8e90b40cf8bb6afaf5b11bf46580
+
+export GOTOOLCHAIN=go1.25.14 SR_TEST_MODE=true CGO_ENABLED=1
+cd ../wt-base/src/semantic-router
+
+# Targeted test: single run and repeated runs
+go test -count=1  -run '^TestAReplayRunLinksItsRoutingMemory$' -v ./pkg/extproc
+go test -count=20 -run '^TestAReplayRunLinksItsRoutingMemory$' -v ./pkg/extproc
+
+# Whole package, default and shuffled order
+go test -count=1 -timeout=20m -v ./pkg/extproc
+go test -count=1 -timeout=20m -v -shuffle=1          ./pkg/extproc
+go test -count=1 -timeout=20m -v -shuffle=42         ./pkg/extproc
+go test -count=1 -timeout=20m -v -shuffle=1734270000 ./pkg/extproc
+
+# Dependencies (run in ../wt-merge/src/semantic-router)
+go list -deps -test ./pkg/extproc | grep -c .
+go list -deps -test ./pkg/extproc | grep '/pkg/dsl'
+go list -f '{{.ImportPath}}: {{join .Imports " "}} {{join .TestImports " "}} {{join .XTestImports " "}}' ./pkg/extproc \
+  | tr ' ' '\n' | grep -c '/pkg/dsl'
+
+# Proposed fix (run in ../wt-main; the patch paths start at the repository root)
+cd ../../../wt-main
+git apply --check /path/to/Proposed-Upstream-Fix.patch
+git apply /path/to/Proposed-Upstream-Fix.patch
+cd src/semantic-router
+go test -count=20 -run '^TestAReplayRunLinksItsRoutingMemory$' -v ./pkg/extproc
+go test -count=1 -run 'RoutingMemory|ReplayRun|ReplayRuns' -v ./pkg/extproc
+gofmt -l pkg/extproc/router_routing_memory_turns_test.go
+go vet ./pkg/extproc
+
+# Clean-up
+cd ../../.. && for w in wt-pre8994 wt-base wt-merge wt-main; do git -C semantic-router worktree remove --force ../$w; done
+\end{lstlisting}
+
+The pass and fail counts in \autoref{sec:results} were taken by counting the \code{--- PASS} and \code{--- FAIL} lines of the \code{-v} output for the targeted test.

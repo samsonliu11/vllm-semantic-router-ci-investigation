@@ -1,0 +1,139 @@
+### src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go @ e1e19724c, lines 137-150
+### https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go#L137-L150
+  137  // Each run names its session's ref in the routing-memory API, in the list
+  138  // and in the run.
+  139  func TestAReplayRunLinksItsRoutingMemory(t *testing.T) {
+  140  	router, _ := newDisplayRunRouter(t)
+  141  	var run routerreplay.RunResponse
+  142  	require.Equal(t, 200, replayAPIJSON(t, router, "/api/v1/observability/replays/run?session_id=cc-display", &run))
+  143  	require.Equal(t, routingMemorySessionRef("cc-display"), run.Run.RoutingMemoryRef)
+  144  	var runs routerreplay.RunListResponse
+  145  	require.Equal(t, 200, replayAPIJSON(t, router, "/api/v1/observability/replays/runs", &runs))
+  146  	require.NotEmpty(t, runs.Data)
+  147  	for _, summary := range runs.Data {
+  148  		require.Equal(t, routingMemorySessionRef(summary.SessionID), summary.RoutingMemoryRef)
+  149  	}
+  150  }
+
+### src/semantic-router/pkg/extproc/router_replay_run_display_test.go @ e1e19724c, lines 28-34
+### https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_replay_run_display_test.go#L28-L34
+   28  func newDisplayRunRouter(t *testing.T) (*OpenAIRouter, map[string]string) {
+   29  	t.Helper()
+   30  	recorder := routerreplay.NewRecorder(store.NewMemoryStore(30, 0))
+   31  	recorder.SetCapturePolicy(true, true, 0)
+   32  	router := &OpenAIRouter{ReplayStoreShared: true, ReplayRecorder: recorder}
+   33  	start := time.Date(2026, 11, 16, 9, 0, 0, 0, time.UTC)
+   34  	usd := "USD"
+
+### src/semantic-router/pkg/extproc/router_replay_runs.go @ e1e19724c, lines 25-26
+### https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_replay_runs.go#L25-L26
+   25  // replayRunsDefaultWindow is the window the runs list reads without since.
+   26  const replayRunsDefaultWindow = 24 * time.Hour
+
+### src/semantic-router/pkg/extproc/router_replay_runs.go @ e1e19724c, lines 44-78
+### https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_replay_runs.go#L44-L78
+   44  // handleRouterReplayRunsAPI serves GET /api/v1/observability/replays/runs:
+   45  // one summary per agent run, a session, over the filtered records of a window
+   46  // back from now. Every page of one filter and window comes from the window's
+   47  // last finished scan, refreshed in the background.
+   48  func (r *OpenAIRouter) handleRouterReplayRunsAPI(ctx context.Context, method string, rawQuery string) *ext_proc.ProcessingResponse {
+   49  	if method != "GET" {
+   50  		return r.createErrorResponse(405, "method not allowed")
+   51  	}
+   52  	values, err := url.ParseQuery(rawQuery)
+   53  	if err != nil {
+   54  		return r.createErrorResponse(400, "invalid query parameters")
+   55  	}
+   56  	window, err := parseReplayRunsWindow(strings.TrimSpace(values.Get("since")), time.Now())
+   57  	if err != nil {
+   58  		return r.createErrorResponse(400, err.Error())
+   59  	}
+   60  	values.Del("since")
+   61  	query, err := parseRouterReplayListQuery(values.Encode())
+   62  	if err != nil {
+   63  		return r.createErrorResponse(400, err.Error())
+   64  	}
+   65  	key := query.filters.cacheKey() + "|" + window.String()
+   66  	list, refreshedAt, err := r.replayRuns.get(ctx, key, func(ctx context.Context) (replayRunList, error) {
+   67  		filters := query.filters
+   68  		filters.since, filters.hasSession = time.Now().Add(-window), true
+   69  		return r.queryRouterReplayRuns(ctx, filters)
+   70  	})
+   71  	if err != nil {
+   72  		return r.createErrorResponse(500, "router replay storage query failed")
+   73  	}
+   74  	payload := r.pageRouterReplayRuns(ctx, list, query)
+   75  	payload.RefreshedAt = refreshedAt.UTC().Format(time.RFC3339)
+   76  	payload.Since = list.since.UTC().Format(time.RFC3339)
+   77  	return r.createJSONResponse(200, payload)
+   78  }
+
+### src/semantic-router/pkg/extproc/router_replay_runs.go @ e1e19724c, lines 80-96
+### https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_replay_runs.go#L80-L96
+   80  // parseReplayRunsWindow reads since as the routing-memory API does: empty is
+   81  // the default window, and 24h, 90m or 7d a window back from each scan. An
+   82  // RFC 3339 time reads the window back to it, to the minute, so the instants a
+   83  // client computes once a minute for one window share its scan.
+   84  func parseReplayRunsWindow(since string, now time.Time) (time.Duration, error) {
+   85  	if since == "" {
+   86  		return replayRunsDefaultWindow, nil
+   87  	}
+   88  	window, err := parseRoutingMemoryWindow(since)
+   89  	if err != nil {
+   90  		return 0, err
+   91  	}
+   92  	if window.relative > 0 {
+   93  		return window.relative, nil
+   94  	}
+   95  	return max(now.Sub(window.filters.Since).Truncate(time.Minute), time.Minute), nil
+   96  }
+
+### src/semantic-router/pkg/extproc/router_replay_runs_test.go @ e1e19724c, lines 143-144
+### https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_replay_runs_test.go#L143-L144
+  143  // replayRunsEver lists the runs of fixtures older than the default window.
+  144  const replayRunsEver = routerReplayRunsPath + "?since=3650d"
+
+### src/semantic-router/pkg/extproc/router_replay_window_scans.go @ e1e19724c, lines 40-70
+### https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_replay_window_scans.go#L40-L70
+   40  // get answers from key's last finished scan and when it finished, and starts
+   41  // a refresh when that scan is older than the TTL. Callers must not modify the
+   42  // value: other callers share it.
+   43  func (s *replayWindowScans[V]) get(ctx context.Context, key string, scan func(context.Context) (V, error)) (V, time.Time, error) {
+   44  	s.mu.Lock()
+   45  	now := time.Now()
+   46  	entry := s.entry(key, now)
+   47  	entry.readAt = now
+   48  	if entry.refreshing == nil && (entry.finished.IsZero() || now.Sub(entry.finished) >= replayWindowScanTTL) {
+   49  		entry.refreshing = make(chan struct{})
+   50  		go s.refresh(context.WithoutCancel(ctx), entry, scan)
+   51  	}
+   52  	if !entry.finished.IsZero() {
+   53  		value, finished := entry.value, entry.finished
+   54  		s.mu.Unlock()
+   55  		return value, finished, nil
+   56  	}
+   57  	refreshing := entry.refreshing
+   58  	s.mu.Unlock()
+   59  	var zero V
+   60  	select {
+   61  	case <-refreshing:
+   62  	case <-ctx.Done():
+   63  		return zero, time.Time{}, ctx.Err()
+   64  	}
+   65  	s.mu.Lock()
+   66  	defer s.mu.Unlock()
+   67  	if entry.finished.IsZero() {
+   68  		return zero, time.Time{}, entry.err
+   69  	}
+   70  	return entry.value, entry.finished, nil
+
+### src/semantic-router/pkg/extproc/router.go @ e1e19724c, lines 128-134
+### https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router.go#L128-L134
+  128  
+  129  	// replayAggregates keeps this generation's recent answers to the replay
+  130  	// aggregate, which scans the whole history, and replayRuns its last scan
+  131  	// of each window the runs list reads.
+  132  	replayAggregates replayReadCache[routerReplayAggregateResponse]
+  133  	replayRuns       replayWindowScans[replayRunList]
+  134  
+

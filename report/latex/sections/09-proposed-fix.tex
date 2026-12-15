@@ -1,0 +1,38 @@
+% ---------------------------------------------------------------
+\section{Proposed Upstream Fix}
+\label{sec:fix}
+
+The smallest change that resolves the regression replaces the bare endpoint on line~145 with the helper \code{replayRunsEver}, which \pr{8994} introduced.
+\autoref{lst:patch} is the exact content of \code{Proposed-Upstream-Fix.patch}.
+It was validated on \sha{12de3aa74}, and the same edit was validated on \sha{e1e19724c} (\autoref{tab:fixresults}).
+The patch targets upstream \code{main}, not the branch of \pr{9011}: that branch does not contain the test file.
+
+\keeplisting[style=diff,
+  caption={\texttt{Proposed-Upstream-Fix.patch} (\texttt{git diff -{}-full-index}, against \texttt{12de3aa74}).},
+  label=lst:patch]{code/Proposed-Upstream-Fix.patch}
+
+\paragraph{Why the change is correct.}
+\begin{itemize}
+\item \textbf{Test intent preserved.}
+  The test still lists the runs of the fixture and checks every summary.
+  The list must still be non-empty, and every summary must still carry \code{routingMemorySessionRef(summary.SessionID)}.
+  No assertion is removed, relaxed or skipped.
+\item \textbf{Established adaptation.}
+  It is the adaptation \pr{8994} applied to every other test that lists runs of older fixtures.
+  \code{TestReplayRunShowsWhatHappened} already reads the same \code{newDisplayRunRouter} fixture through \code{replayRunsEver}.
+\item \textbf{Production behaviour unchanged.}
+  \code{replayRunsEver} is \code{routerReplayRunsPath + "?since=3650d"}, an explicit 3650-day query window and the largest day window the parser accepts (\autoref{lst:window}).
+  Production code, fixtures and the \qty{24}{\hour} default are not changed.
+  The test now states its window explicitly, as \pr{8994} intends clients to do.
+\end{itemize}
+
+\paragraph{Remaining time dependence.}
+Like the other tests that use \code{replayRunsEver}, the fixed test still depends on the clock.
+By the inference of \autoref{sec:boundary}, it would keep a non-empty list for scans up to 2036-11-13 09:00:21~UTC.
+This horizon was not tested.
+
+\paragraph{Alternatives not recommended.}
+\begin{itemize}
+\item Moving the fixture to \code{time.Now()} would change a fixture that other tests use to assert exact times.
+\item Skipping the test, or deleting the list assertion, would remove the coverage that \pr{8912} added.
+\end{itemize}

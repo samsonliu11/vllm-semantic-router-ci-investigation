@@ -1,0 +1,173 @@
+# CI configuration extracted from job 152581869335 (run 49555678529)
+2026-12-15T13:52:28.8670943Z HEAD is now at 1fbd975 Merge 0ba5e1e5cb7f6d1c4c0abd9ddfd816ac73cba7c9 into e1e19724c35e854b1c4e2bc73d0f831c0f7d4857
+2026-12-15T13:52:30.9905136Z go version go1.25.14 linux/amd64
+2026-12-15T13:52:09.0402035Z ##[group]Runner Image
+2026-12-15T13:52:09.0402583Z Image: ubuntu-24.04
+2026-12-15T13:52:09.0403346Z Version: 20261129.29.1
+2026-12-15T13:52:09.0404628Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-15T13:52:09.0406137Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-15T13:52:09.0407036Z ##[endgroup]
+2026-12-15T13:52:09.0402583Z Image: ubuntu-24.04
+
+## Step environment (make test-core-unit)
+2026-12-15T13:55:48.5058995Z ##[group]Run make test-core-unit
+2026-12-15T13:55:48.5059256Z ^[[36;1mmake test-core-unit^[[0m
+2026-12-15T13:55:48.5088424Z shell: /usr/bin/bash -e {0}
+2026-12-15T13:55:48.5088645Z env:
+2026-12-15T13:55:48.5088811Z   HELM_VERSION: v3.14.0
+2026-12-15T13:55:48.5088992Z   CI: true
+2026-12-15T13:55:48.5089180Z   CI_RUNNER_ENVIRONMENT: github-hosted
+2026-12-15T13:55:48.5089444Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T13:55:48.5089783Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-15T13:55:48.5090106Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T13:55:48.5090401Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T13:55:48.5090691Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-15T13:55:48.5090989Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-15T13:55:48.5091242Z   SR_TEST_MODE: true
+2026-12-15T13:55:48.5091681Z   ROUTER_PROTECTION_REPORT: /home/runner/work/semantic-router/semantic-router/.agent-harness/agent-routing-protection/report.json
+2026-12-15T13:55:48.5092102Z ##[endgroup]
+
+## go env excerpts
+2026-12-15T13:52:31.1175238Z CGO_ENABLED='1'
+2026-12-15T13:52:31.1177235Z GOARCH='amd64'
+2026-12-15T13:52:31.1180219Z GOFLAGS=''
+2026-12-15T13:52:31.1184027Z GOOS='linux'
+2026-12-15T13:52:31.1188786Z GOVERSION='go1.25.14'
+
+## go test command (skip list expanded below)
+2026-12-15T13:57:13.4742246Z + go test -json -count=1 -timeout=20m -skip ^(<SKIP LIST>)$ ./cmd ./internal/extensiontest ./internal/testutil/storagetest ./pkg/admission ./internal/gatewayparity ./pkg/apiregistry ./pkg/catalog ./pkg/authz ./pkg/apiserver ./pkg/classification/lexical/internal/deunicode ./pkg/classification/lexical ./pkg/clientauth ./pkg/codexreview ./pkg/configsnapshot/historylock ./pkg/configschema ./pkg/configsnapshot ./pkg/decision ./pkg/embedding/vecmath ./pkg/dsl/editor ./pkg/dsl ./pkg/embedding ./pkg/extension ./pkg/fallback ./pkg/headers ./pkg/gateway ./pkg/inflight ./pkg/k8s/configwriter ./pkg/k8s ./pkg/latency ./pkg/kvtransfer ./pkg/logo ./pkg/llmprotocol ./pkg/masking ./pkg/match ./pkg/modeldownload ./pkg/milvus ./pkg/modelpricing ./pkg/modelruntime/binding ./pkg/modelruntime/connector ./pkg/modelruntime ./pkg/modelruntime/operatingpoint ./pkg/modelruntime/tasks ./pkg/modelruntime/serving ./pkg/nlgen ./pkg/modelservice ./pkg/observability/logging ./pkg/observability/profiling ./pkg/observability/metrics ./pkg/observability/tracing ./pkg/openapischema ./pkg/pluginruntime ./pkg/openai ./pkg/principal ./pkg/presets ./pkg/pooldiagnostics ./pkg/promptcompression ./pkg/protocolcodec ./pkg/ratelimit ./pkg/redisconn ./pkg/publicmodels ./pkg/responseapi ./pkg/retention ./pkg/routerreplay/redaction ./pkg/routing/budget ./pkg/routing ./pkg/routerruntime ./pkg/routing/graph ./pkg/routing/parity ./pkg/runtimemetrics ./pkg/routinginput ./pkg/runtimemetrics/vllmrouter ./pkg/selectiontrace ./pkg/selection ./pkg/selection/lookuptable ./pkg/sessionpolicy ./pkg/services ./pkg/sessiontools ./pkg/spendbudget ./pkg/startupstatus ./pkg/shadowdataset ./pkg/systemoneprotocol ./pkg/systemonecodec ./pkg/tokencount ./pkg/systemone ./pkg/tokencount/tokenizerspec ./pkg/tools ./pkg/trainingcontract ./pkg/turnselection ./pkg/utils/contentcoding ./pkg/utils/entropy ./pkg/upstream ./pkg/utils/http ./pkg/utils/imageurl ./pkg/utils/tls ./pkg/utils/valkey ./pkg/websearch ./pkg/websearch/duckduckgo ./pkg/cache ./pkg/config ./pkg/contextcompression ./pkg/extproc ./pkg/maskingregistry ./pkg/looper ./pkg/memory ./pkg/responsestore ./pkg/routerreplay ./pkg/routerreplay/store ./pkg/sessiontelemetry ./pkg/vectorstore
+
+## skip list entries: 130; contains TestAReplayRunLinksItsRoutingMemory: 0
+TestCache
+TestCachingStoreEquivalentPoliciesShareVersionedEntry
+TestCachingStoreRetrievalPolicyIsolation
+TestCachingStoreUpdateInvalidatesStoredOwner
+TestCachingStore_DelegatesToUnderlying
+TestCachingStore_ForgetByScope_InvalidatesCache
+TestCachingStore_Retrieve_EmptyResultsCached
+TestCachingStore_Retrieve_MissThenHit
+TestCachingStore_Store_InvalidatesCache
+TestConfig
+TestEmbeddingIdentityPostgresRegistry
+TestExtProc
+TestFusionWeightPolicy_LiveOllama
+TestHybridCacheBasicOperations
+TestHybridCacheEviction
+TestHybridCacheLocalCacheHit
+TestHybridExactCacheIntegrationDelegatesToMilvus
+TestHybridSemanticPolarityStorageIntegration
+TestHybridVsMilvusSmoke
+TestMemoryEmbeddingIdentityPersistent
+TestMilvusCacheIntegrationRejectsMismatchedDimensions
+TestMilvusDeleteExpiredRowsKeepsUnexpiredRows
+TestMilvusExactCacheIntegrationRoundTripAndPartitionIsolation
+TestMilvusSemanticPolarityStorageIntegration
+TestMilvusUpdateContract
+TestNegationFalseHitRegressionInMemory
+TestNewCachingStore_BackendLabel
+TestOmniStorageIntegrationUsesArtifactDimensionAndIdentity
+TestPostgresHarnessQueriesIntegration
+TestPostgresMetadataIntegration
+TestPostgresProviderCacheIntegration
+TestPostgresQueryBeyondTenThousandIntegration
+TestPostgresQueryRunIntegration
+TestPostgresRegistry
+TestPostgresRegistryReplicasStartTogether
+TestPostgresReviewMetadataScanIntegration
+TestPostgresReviewQueriesIntegration
+TestPostgresRoutingMemoryScanIntegration
+TestPostgresRunListIntegration
+TestPostgresServedModelIntegration
+TestPostgresStageTimingsIntegration
+TestPostgresTimesIgnoreTheSessionTimeZoneIntegration
+TestPostgresTurnQueriesIntegration
+TestQdrantConcurrentReinforcementContract
+TestQdrantDeleteExpiredRowsKeepsUnexpiredRows
+TestQdrantExactCacheIntegrationRoundTripAndPartitionIsolation
+TestQdrantListIntegrationCrossesOrderedScrollBatches
+TestQdrantListIntegrationDistinctTimestampsCrossBatch
+TestQdrantRetrieveReinforcementContract
+TestQdrantSemanticEntriesOfOneSessionIDAllStayCached
+TestQdrantSemanticEntriesWithSameRequestIDStayIsolated
+TestQdrantSemanticPolarityStorageIntegration
+TestQdrantUpdateContract
+TestRecorderUTF8PostgresIntegration
+TestRedisCacheVersionExcludesLegacyValuesAndPreservesLifecycle
+TestRedisCache_InvalidateByUser_DeletesTrackedKeys
+TestRedisCache_InvalidateByUser_EmptyUser_NoPanic
+TestRedisCache_InvalidateByUser_ScopedToUser
+TestRedisCache_SetThenGet_RoundTrip
+TestRedisExactCacheIntegrationRoundTripAndPartitionIsolation
+TestRedisExactCacheIntegration_ExpiredMetadataWithoutNativeTTL
+TestRedisExactCacheIntegration_LegacyStringOverwrite
+TestRedisExactCacheIntegration_MaxAge
+TestRedisKeyPrefix
+TestRedisRecoveryStoreRoundTripAndScopeIsolation
+TestRedisSemanticPolarityIntegration
+TestRedisSessionStoreMergeRoundTrip
+TestRedisStoreCheckConnection
+TestRedisStoreIsEnabled
+TestRedisStoreValidation
+TestTheRoutingMemoryIsSharedThroughValkey
+TestValkeyCacheIntegration_AddEntry
+TestValkeyCacheIntegration_AddPendingRequest
+TestValkeyCacheIntegration_Close
+TestValkeyCacheIntegration_ConcurrentOperations
+TestValkeyCacheIntegration_ConnectionCheck
+TestValkeyCacheIntegration_DisabledCache
+TestValkeyCacheIntegration_EmptyQuery
+TestValkeyCacheIntegration_ErrorScenarios
+TestValkeyCacheIntegration_ExactExpiredMetadataWithoutNativeTTL
+TestValkeyCacheIntegration_ExactMaxAge
+TestValkeyCacheIntegration_ExactRoundTripAndPartitionIsolation
+TestValkeyCacheIntegration_FLATIndexType
+TestValkeyCacheIntegration_FindSimilar
+TestValkeyCacheIntegration_FindSimilarWithThreshold
+TestValkeyCacheIntegration_GetStats
+TestValkeyCacheIntegration_IPMetricType
+TestValkeyCacheIntegration_IndexCreation
+TestValkeyCacheIntegration_IsEnabled
+TestValkeyCacheIntegration_L2MetricType
+TestValkeyCacheIntegration_LargeResponseBody
+TestValkeyCacheIntegration_LegacyStringOverwrite
+TestValkeyCacheIntegration_MultipleEntries
+TestValkeyCacheIntegration_SpecialCharactersInQuery
+TestValkeyCacheIntegration_StatsAccuracy
+TestValkeyCacheIntegration_TTLExpiration
+TestValkeyCacheIntegration_TTLZeroSkipsCaching
+TestValkeyCacheIntegration_UpdateWithResponse
+TestValkeyCacheIntegration_UpdateWithResponseSpecialChars
+TestValkeyIndexInspectionPreservesPermissionError
+TestValkeyRetrieveReinforcementContract
+TestValkeySemanticPolarityIntegration
+TestValkeyStoreInteg_CheckConnection
+TestValkeyStoreInteg_ConcurrentAccess
+TestValkeyStoreInteg_ConcurrentDuplicateID
+TestValkeyStoreInteg_ConsolidateUser
+TestValkeyStoreInteg_DisabledStore
+TestValkeyStoreInteg_DuplicateKeys
+TestValkeyStoreInteg_Forget
+TestValkeyStoreInteg_ForgetByScope_MissingUserID
+TestValkeyStoreInteg_ForgetByScope_UserOnly
+TestValkeyStoreInteg_ForgetByScope_WithProjectFilter
+TestValkeyStoreInteg_ForgetByScope_WithTypeFilter
+TestValkeyStoreInteg_GetNotFound
+TestValkeyStoreInteg_List
+TestValkeyStoreInteg_List_MissingUserID
+TestValkeyStoreInteg_Retrieve
+TestValkeyStoreInteg_RetrieveEmpty
+TestValkeyStoreInteg_RetrieveValidation
+TestValkeyStoreInteg_RetrieveWithTypeFilter
+TestValkeyStoreInteg_Retrieve_ProjectScopeWidensPastLegacyCandidates
+TestValkeyStoreInteg_StoreAndGet
+TestValkeyStoreInteg_StoreValidation
+TestValkeyStoreInteg_TLS_BadCAPathConfig
+TestValkeyStoreInteg_TLS_ConfigPropagation
+TestValkeyStoreInteg_Update
+TestValkeyStoreInteg_UpdateNotFound
+TestValkeyStoreInteg_UserScopedIsolation
+TestValkeyUpdateContract
+TestVectorStore
+
+## Core test selection line
+2026-12-15T14:00:45.0040797Z Core test selection (shadow): 5 of 120 packages selected. Fallback: none. Failures outside the selection: github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc/TestAReplayRunLinksItsRoutingMemory (incomplete comparison: the run did not finish).

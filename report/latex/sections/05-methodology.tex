@@ -1,0 +1,55 @@
+% ---------------------------------------------------------------
+\section{Reproduction Methodology}
+\label{sec:method}
+
+\paragraph{Isolation.}
+Each revision was checked out in its own detached temporary \code{git worktree}, outside the contributor's working tree.
+Commands ran from \code{src/semantic-router} with \code{GOTOOLCHAIN=go1.25.14}, \code{SR_TEST_MODE=true} and \code{CGO_ENABLED=1}.
+\ref{app:repro} lists the exact commands.
+
+\paragraph{Controlled comparison.}
+The revisions in \autoref{tab:matrix} isolate the two upstream changes and the contribution of \pr{9011}.
+\cPre{} and \cBase{} differ by the merge of \pr{8994}.
+\sha{e1e19724c} and \cMerge{} differ only by the eight \code{pkg/dsl} files of \pr{9011} (\code{git diff --stat}: 312 insertions, 39 deletions).
+
+\begingroup\small
+\begin{longtable}{@{}L{0.3}L{0.16}L{0.18}L{0.18}L{0.18}@{}}
+\caption{Revision matrix.}\label{tab:matrix}\\
+\toprule
+\emph{Revision} & \emph{Test of \#8912} & \emph{24\,h default of \#8994} & \emph{Bare request on line 145} & \emph{Fix applied} \\
+\midrule
+\endfirsthead
+\toprule
+\emph{Revision} & \emph{Test of \#8912} & \emph{24\,h default of \#8994} & \emph{Bare request on line 145} & \emph{Fix applied} \\
+\midrule
+\endhead
+\cPre{}, before \pr{8994} & yes & no & yes & no \\
+\cBase{}, CI base & yes & yes & yes & no \\
+\cMerge{}, CI merge commit & yes & yes & yes & no \\
+\cMain{}, upstream \code{main} & yes & yes & yes & no \\
+\sha{e1e19724c} + fix & yes & yes & no & yes \\
+\sha{12de3aa74} + fix & yes & yes & no & yes \\
+\cHead{}, PR head alone & no (file absent) & no & --- & --- \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\paragraph{Repeated targeted tests.}
+The test was run alone with \code{go test -count=N -run '^TestAReplayRunLinksItsRoutingMemory$' -v ./pkg/extproc}.
+Two independent series were recorded on 2026-12-15, at different times, with the same toolchain and environment:
+\begin{itemize}
+\item Series~A (files \code{A1} to \code{A5}) used $N = 10$ for every revision.
+\item Series~B used $N = 10$ before \pr{8994}, $N = 20$ on the CI base and CI merge commit, and $N = 5$ on \code{main}.
+\end{itemize}
+Series~A also started a run on the PR head \sha{0ba5e1e5c} alone (\code{A5}).
+It was stopped before producing a result.
+That revision predates \pr{8912} and does not contain the test file.
+
+\paragraph{Whole-package tests and shuffled order.}
+To rule out effects of test order and shared state, the whole package was run on the CI base and on the CI merge commit.
+The command was \code{go test -count=1 -timeout=20m -v ./pkg/extproc}, in the default order and with \code{-shuffle=1}, \code{-shuffle=42} and \code{-shuffle=1734270000}.
+
+\paragraph{Fix verification.}
+The patch in \autoref{sec:fix} was applied in separate worktrees of \sha{e1e19724c} and \sha{12de3aa74}.
+On each, the targeted test was run with $N = 20$, followed by the related tests (\code{-run 'RoutingMemory|ReplayRun|ReplayRuns'}) and \code{go vet ./pkg/extproc}.
+On \sha{12de3aa74}, \code{git apply --check} and \code{gofmt -l} were also run.

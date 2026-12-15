@@ -1,0 +1,1219 @@
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	﻿2026-12-15T13:52:09.0365429Z Current runner version: '2.338.2'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0392438Z ##[group]Runner Image Provisioner
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0393544Z Hosted Compute Agent
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0394260Z Version: 20261111.635
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0394867Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0395620Z Build Date: 2026-11-11T01:49:01Z
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0396306Z Worker ID: {fab2e85b-9ac0-4493-80b8-d47fd8294980}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0397011Z Region: us-east-1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0397571Z Cloud: AWS
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0398086Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0399339Z ##[group]Operating System
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0400016Z Ubuntu
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0400512Z 24.04.5
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0401038Z LTS
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0401509Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0402035Z ##[group]Runner Image
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0402583Z Image: ubuntu-24.04
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0403346Z Version: 20261129.29.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0404628Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0406137Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0407036Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0408201Z ##[group]GITHUB_TOKEN Permissions
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0410451Z Contents: read
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0410990Z Metadata: read
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0411585Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0414321Z Secret source: None
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0415306Z Cache mode: write
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0415932Z Prepare workflow directory
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0791717Z Prepare all required actions
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.0863482Z Getting action download info
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:09.4508449Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:11.4985627Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:11.6427166Z Download action repository 'azure/setup-helm@v4' (SHA:1a275c3b69536ee54be43f2070a358922e12c8d4)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:11.7462107Z Download action repository 'azure/setup-kubectl@v4' (SHA:776406bce94f63e41d621b960d78ee25c8b76ede)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:11.8257780Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:12.1081479Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:12.2457797Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:12.5965346Z Uses: vllm-project/semantic-router/.github/workflows/test-and-build.yml@refs/pull/9011/merge (1fbd975a52179cc97dd19426505c7af2a44e7650)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:12.5968111Z ##[group] Inputs
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:12.5970448Z   verification: {
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "id": "core",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "execution_target": "linux-amd64-cpu",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "runtime": "none",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "device": "none",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "images": [],
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "services": [],
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "setup_environment": "default",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "layer": "router",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "execution": "automatic",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "display_name": "Core Tests",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "activity": "test",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "boundary": [
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	    "unit",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	    "integration"
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  ],
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "executor": "core",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "category": "components",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "workflow": ".github/workflows/test-and-build.yml",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "inventory": "go-core-framework-discovery",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "execution_target_sha256": "6c619b9e8cbfa96c257a58ca29cfd335a74af9a9b78ad37bd4a0c36a2ab46803",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "execution_adapter": "cpu-v1",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "runner": "ubuntu-24.04",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "runner_environment": "github-hosted",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "platform": "linux/amd64",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "source_sha": "1fbd975a52179cc97dd19426505c7af2a44e7650",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "reasons": [
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	    "domain:router-core"
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  ],
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "dispatch_job": "core",
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	  "contract_sha256": "c2534a3dc1f2bc21899c3ec803a487a91810aee5e10ce6931201ddc4d0045933"
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:12.5972647Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:12.5972958Z Complete job name: CI / Tests / Components / Router / Router Contracts
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:12.6547904Z ##[group]Run echo "CI_RUNNER_ENVIRONMENT=$OBSERVED_RUNNER_ENVIRONMENT" >> "$GITHUB_ENV"
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:12.6548751Z ^[[36;1mecho "CI_RUNNER_ENVIRONMENT=$OBSERVED_RUNNER_ENVIRONMENT" >> "$GITHUB_ENV"^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4021812Z shell: /usr/bin/bash -e {0}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4022518Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4022793Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4023033Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4023500Z   OBSERVED_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4023895Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4276326Z ##[group]Run actions/checkout@v4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4276723Z with:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4276958Z   fetch-depth: 2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4277198Z   repository: vllm-project/semantic-router
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4279108Z   token: ***
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4279330Z   ssh-strict: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4279578Z   ssh-user: git
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4279803Z   persist-credentials: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4280036Z   clean: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4280305Z   sparse-checkout-cone-mode: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4280614Z   fetch-tags: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4280866Z   show-progress: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4281110Z   lfs: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4281304Z   submodules: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4281568Z   set-safe-directory: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4281821Z   allow-unsafe-pr-checkout: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4282077Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4282300Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4282528Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4282757Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:13.4283289Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:16.9354934Z Syncing repository: vllm-project/semantic-router
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:16.9356151Z ##[group]Getting Git version info
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:16.9356533Z Working directory is '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:16.9357069Z [command]/usr/bin/git version
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.2295738Z git version 2.56.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.2312660Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.2322976Z Temporarily overriding HOME='/home/runner/work/_temp/a72215cd-46b3-4806-938b-d109719a119c' before making global git config changes
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.2323919Z Adding repository directory to the temporary git global config as a safe directory
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.2327169Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/semantic-router/semantic-router
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.2377639Z Deleting the contents of '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.2381869Z ##[group]Initializing the repository
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.2386199Z [command]/usr/bin/git init /home/runner/work/semantic-router/semantic-router
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3455421Z hint: Using 'master' as the name for the initial branch. This default branch name
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3455985Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3456442Z hint: to use in all of your new repositories, which will suppress this warning,
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3456840Z hint: call:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3457051Z hint:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3457341Z hint: 	git config --global init.defaultBranch <name>
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3457652Z hint:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3457926Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3458442Z hint: 'development'. The just-created branch can be renamed via this command:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3458779Z hint:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3458996Z hint: 	git branch -m <name>
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3459248Z hint:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3459559Z hint: Disable this message with "git config set advice.defaultBranchName false"
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3463421Z Initialized empty Git repository in /home/runner/work/semantic-router/semantic-router/.git/
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3471629Z [command]/usr/bin/git remote add origin https://github.com/vllm-project/semantic-router
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3525057Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3525622Z ##[group]Disabling automatic garbage collection
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3527884Z [command]/usr/bin/git config --local gc.auto 0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3553937Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3554320Z ##[group]Setting up auth
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3554722Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.3579422Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.7769227Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.7792143Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.7956516Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.7978162Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.8125780Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.8151391Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.8151931Z ##[group]Fetching the repository
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:17.8171452Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin +1fbd975a52179cc97dd19426505c7af2a44e7650:refs/remotes/pull/9011/merge
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:27.0454806Z From https://github.com/vllm-project/semantic-router
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:27.0455308Z  * [new ref]         1fbd975a52179cc97dd19426505c7af2a44e7650 -> pull/9011/merge
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:27.0460522Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:27.0461298Z ##[group]Determining the checkout info
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:27.0461902Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:27.0466926Z [command]/usr/bin/git sparse-checkout disable
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:27.0540305Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:27.0561798Z ##[group]Checking out the ref
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:27.0565305Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/9011/merge
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.2390428Z Updating files:  95% (13336/14021)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8381699Z Updating files:  96% (13461/14021)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8438154Z Updating files:  97% (13601/14021)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8505232Z Updating files:  98% (13741/14021)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8558412Z Updating files:  99% (13881/14021)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8666133Z Updating files: 100% (14021/14021)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8666542Z Updating files: 100% (14021/14021), done.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8666979Z Note: switching to 'refs/remotes/pull/9011/merge'.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8667208Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8667372Z You are in 'detached HEAD' state. You can look around, make experimental
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8667807Z changes and commit them, and you can discard any commits you make in this
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8668200Z state without impacting any branches by switching back to a branch.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8668405Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8668576Z If you want to create a new branch to retain commits you create, you may
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8668990Z do so (now or later) by using -c with the switch command. Example:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8669221Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8669324Z   git switch -c <new-branch-name>
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8669480Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8669643Z Or undo this operation with:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8669825Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8669959Z   git switch -
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8670110Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8670315Z Turn off this advice by setting config variable advice.detachedHead to false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8670599Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8670943Z HEAD is now at 1fbd975 Merge 0ba5e1e5cb7f6d1c4c0abd9ddfd816ac73cba7c9 into e1e19724c35e854b1c4e2bc73d0f831c0f7d4857
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8733866Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8775480Z [command]/usr/bin/git log -1 --format=%H
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8793961Z 1fbd975a52179cc97dd19426505c7af2a44e7650
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8987689Z ##[group]Run actions/setup-go@v5
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8988019Z with:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8988227Z   go-version: 1.25
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8988466Z   cache-dependency-path: **/go.sum
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8988746Z   check-latest: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8990606Z   token: ***
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8990942Z   cache: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8991146Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8991341Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8991573Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8991793Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:28.8992064Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:29.0015939Z Setup go version spec 1.25
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:29.0393346Z Found in cache @ /opt/hostedtoolcache/go/1.25.14/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:29.0395216Z (node:2104) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:29.0395867Z (Use `node --trace-deprecation ...` to show where the warning was created)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:29.0397767Z Added go to the path
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:29.0400088Z Successfully set up Go version 1.25
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.0729803Z [command]/opt/hostedtoolcache/go/1.25.14/x64/bin/go env GOMODCACHE
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.0753651Z [command]/opt/hostedtoolcache/go/1.25.14/x64/bin/go env GOCACHE
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.0770908Z /home/runner/go/pkg/mod
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.0782397Z /home/runner/.cache/go-build
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.9256696Z Cache hit for: setup-go-Linux-x64-ubuntu24-go-1.25.14-60f33206017d62156a0d4a696e494e8162f0960edc11f025b7102c2441d4330a
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.9336329Z (node:2104) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.9791293Z Received 7710 of 7710 (100.0%), 0.6 MBs/sec
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.9792119Z Cache Size: ~0 MB (7710 B)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.9807408Z [command]/usr/bin/tar -xf /home/runner/work/_temp/557ff2b4-fde3-4962-bea3-a725788f0946/cache.tzst -P -C /home/runner/work/semantic-router/semantic-router --use-compress-program unzstd
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.9884752Z Cache restored successfully
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.9887745Z Cache restored from key: setup-go-Linux-x64-ubuntu24-go-1.25.14-60f33206017d62156a0d4a696e494e8162f0960edc11f025b7102c2441d4330a
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.9905136Z go version go1.25.14 linux/amd64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.9905411Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:30.9905762Z ##[group]go env
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1173511Z AR='ar'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1173867Z CC='gcc'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1174314Z CGO_CFLAGS='-O2 -g'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1174623Z CGO_CPPFLAGS=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1174892Z CGO_CXXFLAGS='-O2 -g'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1175238Z CGO_ENABLED='1'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1175502Z CGO_FFLAGS='-O2 -g'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1175799Z CGO_LDFLAGS='-O2 -g'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1176111Z CXX='g++'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1176409Z GCCGO='gccgo'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1176679Z GO111MODULE=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1176927Z GOAMD64='v1'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1177235Z GOARCH='amd64'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1177551Z GOAUTH='netrc'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1177827Z GOBIN=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1178118Z GOCACHE='/home/runner/.cache/go-build'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1178473Z GOCACHEPROG=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1178734Z GODEBUG=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1179066Z GOENV='/home/runner/.config/go/env'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1179399Z GOEXE=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1179657Z GOEXPERIMENT=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1179933Z GOFIPS140='off'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1180219Z GOFLAGS=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1180995Z GOGCCFLAGS='-fPIC -m64 -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build952860621=/tmp/go-build -gno-record-gcc-switches'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1181657Z GOHOSTARCH='amd64'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1181926Z GOHOSTOS='linux'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1182257Z GOINSECURE=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1182545Z GOMOD='/dev/null'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1182850Z GOMODCACHE='/home/runner/go/pkg/mod'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1183387Z GONOPROXY=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1183765Z GONOSUMDB=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1184027Z GOOS='linux'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1184617Z GOPATH='/home/runner/go'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1184908Z GOPRIVATE=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1185287Z GOPROXY='https://proxy.golang.org,direct'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1185713Z GOROOT='/opt/hostedtoolcache/go/1.25.14/x64'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1186100Z GOSUMDB='sum.golang.org'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1186621Z GOTELEMETRY='local'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1187008Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1187370Z GOTMPDIR=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1187641Z GOTOOLCHAIN='auto'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1187991Z GOTOOLDIR='/opt/hostedtoolcache/go/1.25.14/x64/pkg/tool/linux_amd64'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1188519Z GOVCS=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1188786Z GOVERSION='go1.25.14'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1189099Z GOWORK=''
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1189362Z PKG_CONFIG='pkg-config'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1189549Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1190009Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1289050Z ##[group]Run sudo apt-get update
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1289371Z ^[[36;1msudo apt-get update^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1289662Z ^[[36;1msudo apt-get install -y \^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1289967Z ^[[36;1m  make \^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1290273Z ^[[36;1m  build-essential \^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1290568Z ^[[36;1m  pkg-config^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1320805Z shell: /usr/bin/bash -e {0}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1321211Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1321460Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1321691Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1321951Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.1322242Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.2833526Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.3094005Z Hit:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble InRelease
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.3125972Z Get:3 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.3202880Z Get:4 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.3634204Z Get:5 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.3635430Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.4892270Z Get:7 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.5232252Z Get:8 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.5274099Z Get:9 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.5434203Z Get:10 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.5500024Z Get:11 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.5664405Z Get:12 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.5748908Z Get:13 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.5772208Z Get:14 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.5803899Z Get:15 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.5837147Z Get:16 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1312 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.5969279Z Get:17 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.5977495Z Get:24 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [886 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.6020425Z Get:18 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1291 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.6126512Z Get:19 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [274 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.6174379Z Get:25 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [963 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.6178937Z Get:20 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.6250358Z Get:26 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.6311490Z Get:21 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.6380817Z Get:22 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:31.6416648Z Get:23 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:47.1990234Z Fetched 14.5 MB in 1s (11.3 MB/s)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.3418311Z Reading package lists...
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.3711579Z Reading package lists...
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.6045327Z Building dependency tree...
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.6051495Z Reading state information...
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.7893949Z make is already the newest version (4.3-4.1build2).
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.7894409Z pkg-config is already the newest version (1.8.1-2build1).
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.7894823Z The following NEW packages will be installed:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.7901369Z   build-essential
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.8053487Z 0 upgraded, 1 newly installed, 0 to remove and 180 not upgraded.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.8054219Z Need to get 4928 B of archives.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.8054708Z After this operation, 17.4 kB of additional disk space will be used.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.8055253Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:48.8184453Z Get:2 http://us-east-1.ec2.archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1 [4928 B]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.0358310Z Fetched 4928 B in 0s (232 kB/s)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.0965540Z Selecting previously unselected package build-essential.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.5149606Z (Reading database ... 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.5149979Z (Reading database ... 5%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.5150249Z (Reading database ... 10%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.5150548Z (Reading database ... 15%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.5150833Z (Reading database ... 20%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.5151088Z (Reading database ... 25%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.5151337Z (Reading database ... 30%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.5151604Z (Reading database ... 35%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.5151870Z (Reading database ... 40%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.5152141Z (Reading database ... 45%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.5152381Z (Reading database ... 50%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:50.6898735Z (Reading database ... 55%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:51.3448519Z (Reading database ... 60%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:51.7574937Z (Reading database ... 65%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:52.0704341Z (Reading database ... 70%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:52.1844314Z (Reading database ... 75%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:53.0285740Z (Reading database ... 80%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:54.4975950Z (Reading database ... 85%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:56.7020255Z (Reading database ... 90%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:58.2361225Z (Reading database ... 95%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:58.2361695Z (Reading database ... 100%
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:58.2362040Z (Reading database ... 216822 files and directories currently installed.)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:58.2402598Z Preparing to unpack .../build-essential_12.10ubuntu1_amd64.deb ...
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:58.2421941Z Unpacking build-essential (12.10ubuntu1) ...
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:58.3457177Z Setting up build-essential (12.10ubuntu1) ...
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:59.3628064Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:59.3628779Z Running kernel seems to be up-to-date.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:59.3629097Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:59.3629274Z No services need to be restarted.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:59.3629460Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:59.3629649Z No containers need to be restarted.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:59.3629896Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:59.3630062Z No user sessions are running outdated binaries.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:59.3630335Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:52:59.3630623Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.4134476Z ##[group]Run azure/setup-helm@v4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.4134753Z with:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.4134972Z   version: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.4136786Z   token: ***
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.4137020Z   downloadBaseURL: https://get.helm.sh
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.4137322Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.4137530Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.4137797Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.4138019Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.4138268Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.4641132Z ##[group]Installing v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.4647497Z Downloading 'v3.14.0' from 'https://get.helm.sh'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.5788341Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/d846124f-76ec-44c1-8a60-f3b7d83bec48 -f /home/runner/work/_temp/933866d6-f9a1-48bd-8439-d966b0b305be
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.8919448Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.8922871Z Helm tool version 'v3.14.0' has been cached at /opt/hostedtoolcache/helm/3.14.0/x64/linux-amd64/helm
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.9012611Z ##[group]Run azure/setup-kubectl@v4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.9012916Z with:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.9013312Z   version: v1.33.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.9013592Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.9013825Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.9014044Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.9014289Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:00.9014585Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3350123Z ##[group]Run actions/cache@v4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3350386Z with:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3350782Z   path: deploy/helm/semantic-router/charts/*.tgz
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3351265Z   key: helm-dependencies-a1a75c0edfd11e0860ebe74ef0d175db9d69663c52c7b6625d7327d46e57e10b
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3351668Z   enableCrossOsArchive: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3351954Z   fail-on-cache-miss: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3352195Z   lookup-only: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3352453Z   save-always: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3352665Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3352859Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3353341Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3353651Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.3353929Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.4119612Z (node:2632) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.4120221Z (Use `node --trace-deprecation ...` to show where the warning was created)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.4776802Z Cache hit for: helm-dependencies-a1a75c0edfd11e0860ebe74ef0d175db9d69663c52c7b6625d7327d46e57e10b
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.4852977Z (node:2632) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.6271913Z Received 544161 of 544161 (100.0%), 5.2 MBs/sec
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.6272309Z Cache Size: ~1 MB (544161 B)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.6289986Z [command]/usr/bin/tar -xf /home/runner/work/_temp/16772bfb-f5a6-4d8d-8f69-db0da8544944/cache.tzst -P -C /home/runner/work/semantic-router/semantic-router --use-compress-program unzstd
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.6333581Z Cache restored successfully
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.9823666Z Cache restored from key: helm-dependencies-a1a75c0edfd11e0860ebe74ef0d175db9d69663c52c7b6625d7327d46e57e10b
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.9906870Z ##[group]Run make helm-ci-validate HELM_NAMESPACE=test-namespace
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.9907314Z ^[[36;1mmake helm-ci-validate HELM_NAMESPACE=test-namespace^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.9935472Z shell: /usr/bin/bash -e {0}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.9935791Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.9936099Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.9936324Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.9936603Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.9936889Z   HELM_DEPENDENCIES_CACHED: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:01.9937158Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:02.0329081Z make[1]: Entering directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:02.7192214Z ^[[0;32m==================> Running helm-ci-setup ============> ... ^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:02.7211835Z Using the dependency charts restored from the cache for deploy/helm/semantic-router/Chart.lock
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:02.7654979Z Creating /home/runner/work/semantic-router/semantic-router/.venv-agent...
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.3846083Z Collecting click==8.5.0 (from -r tools/agent/../docs/requirements.txt (line 3))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.4112823Z   Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.4542876Z Collecting PyYAML==6.0.3 (from -r tools/agent/../docs/requirements.txt (line 4))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.4630971Z   Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.4875106Z Collecting requests==2.34.2 (from -r tools/agent/../docs/requirements.txt (line 5))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.4909886Z   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.5073868Z Collecting Jinja2==3.1.6 (from -r tools/agent/../docs/requirements.txt (line 6))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.5161573Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.5397286Z Collecting jsonschema==4.26.0 (from -r tools/agent/../docs/requirements.txt (line 7))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.5422984Z   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.6468479Z Collecting pydantic==2.13.5 (from -r tools/agent/../docs/requirements.txt (line 8))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.6524751Z   Downloading pydantic-2.13.5-py3-none-any.whl.metadata (110 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.6611237Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 110.2/110.2 kB 14.8 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.6787778Z Collecting typing-extensions==4.16.0 (from -r tools/agent/../docs/requirements.txt (line 9))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.6834899Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.7406351Z Collecting huggingface_hub==1.33.0 (from -r tools/agent/../docs/requirements.txt (line 10))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.7441632Z   Downloading huggingface_hub-1.33.0-py3-none-any.whl.metadata (16 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.7566924Z Collecting codespell==2.4.1 (from -r tools/agent/requirements.txt (line 3))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.7650964Z   Downloading codespell-2.4.1-py3-none-any.whl.metadata (15 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.7762999Z Collecting rfc3339-validator==0.1.4 (from -r tools/agent/requirements.txt (line 5))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.7802076Z   Downloading rfc3339_validator-0.1.4-py2.py3-none-any.whl.metadata (1.5 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.7954383Z Collecting nodeenv==1.10.0 (from -r tools/agent/requirements.txt (line 6))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.8002305Z   Downloading nodeenv-1.10.0-py2.py3-none-any.whl.metadata (24 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.8320632Z Collecting pre-commit==4.3.0 (from -r tools/agent/requirements.txt (line 7))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.8351160Z   Downloading pre_commit-4.3.0-py2.py3-none-any.whl.metadata (1.2 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.8727679Z Collecting pytest==9.0.3 (from -r tools/agent/requirements.txt (line 8))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.8752753Z   Downloading pytest-9.0.3-py3-none-any.whl.metadata (7.6 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.8956073Z Collecting pytest-xdist==3.8.0 (from -r tools/agent/requirements.txt (line 9))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:06.8988671Z   Downloading pytest_xdist-3.8.0-py3-none-any.whl.metadata (3.0 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.1552792Z Collecting uv==0.13.4 (from -r tools/agent/requirements.txt (line 10))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.1581252Z   Downloading uv-0.13.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.4385586Z Collecting ruff==0.15.5 (from -r tools/agent/requirements.txt (line 11))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.4422338Z   Downloading ruff-0.15.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (26 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.5089768Z Collecting tree-sitter==0.25.2 (from -r tools/agent/requirements.txt (line 12))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.5130441Z   Downloading tree_sitter-0.25.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (10.0 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.5272418Z Collecting tree-sitter-go==0.25.0 (from -r tools/agent/requirements.txt (line 13))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.5297826Z   Downloading tree_sitter_go-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (1.7 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.5423840Z Collecting tree-sitter-python==0.25.0 (from -r tools/agent/requirements.txt (line 14))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.5452148Z   Downloading tree_sitter_python-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (1.9 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.5568740Z Collecting tree-sitter-rust==0.24.0 (from -r tools/agent/requirements.txt (line 15))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.5604660Z   Downloading tree_sitter_rust-0.24.0-cp39-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.8 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.5731590Z Collecting tree-sitter-typescript==0.23.2 (from -r tools/agent/requirements.txt (line 16))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.5759593Z   Downloading tree_sitter_typescript-0.23.2-cp39-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.3 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.5930450Z Collecting yamllint==1.38.0 (from -r tools/agent/requirements.txt (line 17))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.5956844Z   Downloading yamllint-1.38.0-py3-none-any.whl.metadata (4.2 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.6986943Z Collecting charset_normalizer<4,>=2 (from requests==2.34.2->-r tools/agent/../docs/requirements.txt (line 5))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.7015531Z   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.7044655Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 21.4 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.7204938Z Collecting idna<4,>=2.5 (from requests==2.34.2->-r tools/agent/../docs/requirements.txt (line 5))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.7239518Z   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.7522023Z Collecting urllib3<3,>=1.26 (from requests==2.34.2->-r tools/agent/../docs/requirements.txt (line 5))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.7546676Z   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.7727270Z Collecting certifi>=2023.5.7 (from requests==2.34.2->-r tools/agent/../docs/requirements.txt (line 5))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.7759212Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.8204933Z Collecting MarkupSafe>=2.0 (from Jinja2==3.1.6->-r tools/agent/../docs/requirements.txt (line 6))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.8234916Z   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.8454307Z Collecting attrs>=22.2.0 (from jsonschema==4.26.0->-r tools/agent/../docs/requirements.txt (line 7))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.8480083Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.8606593Z Collecting jsonschema-specifications>=2023.03.6 (from jsonschema==4.26.0->-r tools/agent/../docs/requirements.txt (line 7))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.8634060Z   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.8858968Z Collecting referencing>=0.28.4 (from jsonschema==4.26.0->-r tools/agent/../docs/requirements.txt (line 7))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:07.8903514Z   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.1219400Z Collecting rpds-py>=0.25.0 (from jsonschema==4.26.0->-r tools/agent/../docs/requirements.txt (line 7))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.1258788Z   Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.1407074Z Collecting annotated-types>=0.6.0 (from pydantic==2.13.5->-r tools/agent/../docs/requirements.txt (line 8))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.1434656Z   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.6938952Z Collecting pydantic-core==2.46.5 (from pydantic==2.13.5->-r tools/agent/../docs/requirements.txt (line 8))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.6969930Z   Downloading pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.7109299Z Collecting typing-inspection>=0.4.2 (from pydantic==2.13.5->-r tools/agent/../docs/requirements.txt (line 8))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.7151041Z   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.7884301Z Collecting filelock>=3.10.0 (from huggingface_hub==1.33.0->-r tools/agent/../docs/requirements.txt (line 10))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.7910010Z   Downloading filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.8140638Z Collecting fsspec>=2023.5.0 (from huggingface_hub==1.33.0->-r tools/agent/../docs/requirements.txt (line 10))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.8165083Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.8562693Z Collecting hf-xet<2.0.0,>=1.6.0 (from huggingface_hub==1.33.0->-r tools/agent/../docs/requirements.txt (line 10))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.8590435Z   Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.8788581Z Collecting httpx<1,>=0.23.0 (from huggingface_hub==1.33.0->-r tools/agent/../docs/requirements.txt (line 10))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.8820406Z   Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.9001260Z Collecting packaging>=20.9 (from huggingface_hub==1.33.0->-r tools/agent/../docs/requirements.txt (line 10))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.9025424Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.9391698Z Collecting tqdm>=4.42.1 (from huggingface_hub==1.33.0->-r tools/agent/../docs/requirements.txt (line 10))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.9511404Z   Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.9538451Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.4/57.4 kB 37.6 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.9767649Z Collecting six (from rfc3339-validator==0.1.4->-r tools/agent/requirements.txt (line 5))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.9794020Z   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:08.9963332Z Collecting cfgv>=2.0.0 (from pre-commit==4.3.0->-r tools/agent/requirements.txt (line 7))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.0004209Z   Downloading cfgv-3.5.0-py2.py3-none-any.whl.metadata (8.9 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.0423640Z Collecting identify>=1.0.0 (from pre-commit==4.3.0->-r tools/agent/requirements.txt (line 7))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.0447967Z   Downloading identify-2.6.20-py2.py3-none-any.whl.metadata (4.4 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.1111987Z Collecting virtualenv>=20.10.0 (from pre-commit==4.3.0->-r tools/agent/requirements.txt (line 7))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.1170998Z   Downloading virtualenv-21.18.1-py3-none-any.whl.metadata (3.9 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.1352152Z Collecting iniconfig>=1.0.1 (from pytest==9.0.3->-r tools/agent/requirements.txt (line 8))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.1377005Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.1544948Z Collecting pluggy<2,>=1.5 (from pytest==9.0.3->-r tools/agent/requirements.txt (line 8))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.1582630Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.1774365Z Collecting pygments>=2.7.2 (from pytest==9.0.3->-r tools/agent/requirements.txt (line 8))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.1801813Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.1971707Z Collecting execnet>=2.1 (from pytest-xdist==3.8.0->-r tools/agent/requirements.txt (line 9))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.2000644Z   Downloading execnet-2.1.2-py3-none-any.whl.metadata (2.9 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.2412418Z Collecting pathspec>=1.0.0 (from yamllint==1.38.0->-r tools/agent/requirements.txt (line 17))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.2436327Z   Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.3313769Z Collecting anyio (from httpx<1,>=0.23.0->huggingface_hub==1.33.0->-r tools/agent/../docs/requirements.txt (line 10))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.3345329Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.3515367Z Collecting httpcore==1.* (from httpx<1,>=0.23.0->huggingface_hub==1.33.0->-r tools/agent/../docs/requirements.txt (line 10))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.3548407Z   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.3704087Z Collecting h11>=0.16 (from httpcore==1.*->httpx<1,>=0.23.0->huggingface_hub==1.33.0->-r tools/agent/../docs/requirements.txt (line 10))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.3742899Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.4642155Z Collecting distlib<1,>=0.4.3 (from virtualenv>=20.10.0->pre-commit==4.3.0->-r tools/agent/requirements.txt (line 7))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.4669699Z   Downloading distlib-0.4.5-py2.py3-none-any.whl.metadata (5.3 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.5049737Z Collecting platformdirs<5,>=4.4 (from virtualenv>=20.10.0->pre-commit==4.3.0->-r tools/agent/requirements.txt (line 7))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.5100377Z   Downloading platformdirs-4.15.1-py3-none-any.whl.metadata (5.7 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.5251033Z Collecting python-discovery>=1.9.2 (from virtualenv>=20.10.0->pre-commit==4.3.0->-r tools/agent/requirements.txt (line 7))
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.5289998Z   Downloading python_discovery-1.9.14-py3-none-any.whl.metadata (4.2 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.5815684Z Downloading click-8.5.0-py3-none-any.whl (125 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.5851720Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 125.3/125.3 kB 53.1 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.5877628Z Downloading pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.5930478Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.9/807.9 kB 229.6 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.5956945Z Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.5979740Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 55.0 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6004207Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6028598Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 97.4 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6053585Z Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6076186Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 68.6 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6103957Z Downloading pydantic-2.13.5-py3-none-any.whl (472 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6138217Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 472.6/472.6 kB 215.0 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6163759Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6185354Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 34.3 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6209971Z Downloading huggingface_hub-1.33.0-py3-none-any.whl (846 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6255977Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 846.4/846.4 kB 254.7 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6309405Z Downloading codespell-2.4.1-py3-none-any.whl (344 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6341392Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 344.5/344.5 kB 174.4 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6368085Z Downloading rfc3339_validator-0.1.4-py2.py3-none-any.whl (3.5 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6401800Z Downloading nodeenv-1.10.0-py2.py3-none-any.whl (23 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6436128Z Downloading pre_commit-4.3.0-py2.py3-none-any.whl (220 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6464192Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.0/221.0 kB 139.6 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6489809Z Downloading pytest-9.0.3-py3-none-any.whl (375 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6521796Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 375.2/375.2 kB 183.7 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6549333Z Downloading pytest_xdist-3.8.0-py3-none-any.whl (46 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6570582Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.4/46.4 kB 35.7 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.6596795Z Downloading uv-0.13.4-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (17.2 MB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.7051085Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.2/17.2 MB 319.9 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.7185471Z Downloading ruff-0.15.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.2 MB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.7937401Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.2/11.2 MB 141.5 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8006959Z Downloading tree_sitter-0.25.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (635 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8114902Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 635.4/635.4 kB 65.8 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8165461Z Downloading tree_sitter_go-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (66 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8189572Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 66.4/66.4 kB 46.2 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8226433Z Downloading tree_sitter_python-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (108 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8250368Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 108.1/108.1 kB 75.1 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8298970Z Downloading tree_sitter_rust-0.24.0-cp39-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (165 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8326722Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 165.5/165.5 kB 100.3 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8355529Z Downloading tree_sitter_typescript-0.23.2-cp39-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (344 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8386976Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 345.0/345.0 kB 179.6 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8410954Z Downloading yamllint-1.38.0-py3-none-any.whl (68 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8434292Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.9/68.9 kB 48.9 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8486596Z Downloading pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8580787Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 250.7 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8615952Z Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8652421Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8676285Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 48.3 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8703101Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8728058Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 88.7 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8754300Z Downloading cfgv-3.5.0-py2.py3-none-any.whl (7.4 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8789751Z Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8819977Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 257.1/257.1 kB 140.7 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8847120Z Downloading execnet-2.1.2-py3-none-any.whl (40 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8869757Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.7/40.7 kB 27.3 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8902025Z Downloading filelock-4.6.1-py3-none-any.whl (250 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8931102Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.4/250.4 kB 146.4 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8959803Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.8990359Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 128.0 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9024070Z Downloading hf_xet-1.8.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.4 MB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9395175Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.4/4.4 MB 123.1 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9433705Z Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9458007Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 50.9 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9488027Z Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9511867Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 52.4 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9540061Z Downloading identify-2.6.20-py2.py3-none-any.whl (99 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9565212Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 99.5/99.5 kB 63.7 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9599611Z Downloading idna-3.22-py3-none-any.whl (70 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9622136Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 51.9 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9654297Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9692313Z Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9737552Z Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9779450Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9804176Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 93.3 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9833277Z Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9856830Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.3/57.3 kB 45.4 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9880673Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9916111Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9970179Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 295.9 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:09.9996842Z Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0033827Z Downloading rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0066107Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 371.3/371.3 kB 188.4 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0093527Z Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0117043Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 60.0 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0150082Z Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0185738Z Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0210258Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.4/137.4 kB 98.7 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0245666Z Downloading virtualenv-21.18.1-py3-none-any.whl (3.0 MB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0361059Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 290.2 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0399591Z Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0442330Z Downloading distlib-0.4.5-py2.py3-none-any.whl (474 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0478794Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 474.1/474.1 kB 208.8 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0507834Z Downloading platformdirs-4.15.1-py3-none-any.whl (95 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0531979Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 95.6/95.6 kB 66.9 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0558880Z Downloading python_discovery-1.9.14-py3-none-any.whl (101 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0584932Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.5/101.5 kB 63.8 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0614000Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0641148Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 90.3 MB/s eta 0:00:00
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.0667787Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:10.3626638Z Installing collected packages: distlib, uv, urllib3, typing-extensions, tree-sitter-typescript, tree-sitter-rust, tree-sitter-python, tree-sitter-go, tree-sitter, tqdm, six, ruff, rpds-py, PyYAML, pygments, pluggy, platformdirs, pathspec, packaging, nodeenv, MarkupSafe, iniconfig, idna, identify, hf-xet, h11, fsspec, filelock, execnet, codespell, click, charset_normalizer, cfgv, certifi, attrs, annotated-types, yamllint, typing-inspection, rfc3339-validator, requests, referencing, python-discovery, pytest, pydantic-core, Jinja2, httpcore, anyio, virtualenv, pytest-xdist, pydantic, jsonschema-specifications, httpx, pre-commit, jsonschema, huggingface_hub
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:13.3591506Z Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 PyYAML-6.0.3 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 cfgv-3.5.0 charset_normalizer-3.5.3 click-8.5.0 codespell-2.4.1 distlib-0.4.5 execnet-2.1.2 filelock-4.6.1 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.2 httpcore-1.0.9 httpx-0.29.0 huggingface_hub-1.33.0 identify-2.6.20 idna-3.22 iniconfig-2.3.1 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 nodeenv-1.10.0 packaging-26.4 pathspec-1.1.1 platformdirs-4.15.1 pluggy-1.7.0 pre-commit-4.3.0 pydantic-2.13.5 pydantic-core-2.46.5 pygments-2.21.0 pytest-9.0.3 pytest-xdist-3.8.0 python-discovery-1.9.14 referencing-0.37.0 requests-2.34.2 rfc3339-validator-0.1.4 rpds-py-2026.9.1 ruff-0.15.5 six-1.17.0 tqdm-4.70.1 tree-sitter-0.25.2 tree-sitter-go-0.25.0 tree-sitter-python-0.25.0 tree-sitter-rust-0.24.0 tree-sitter-typescript-0.23.2 typing-extensions-4.16.0 typing-inspection-0.4.5 urllib3-2.8.1 uv-0.13.4 virtualenv-21.18.1 yamllint-1.38.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:13.7767458Z ^[[0;32m==================> Running helm-ci-validate ============> ... ^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:13.7776038Z make[2]: Entering directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:13.7782272Z make[3]: Entering directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:13.7999491Z ^[[0;32m==================> Running helm-lint ============> ... ^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:13.9241342Z ==> Linting deploy/helm/semantic-router
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:13.9241594Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:13.9241741Z 1 chart(s) linted, 0 chart(s) failed
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:13.9258691Z ^[[0;32m[SUCCESS]^[[0m  Helm chart linted successfully
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:13.9259273Z make[3]: Leaving directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:13.9261359Z make[2]: Leaving directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.0934979Z ##[group]/tmp/semantic-router-helm/default-template.yaml
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.0952155Z ##[error]155:121 [line-length] line too long (3055 > 120 characters)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.0958525Z ##[error]312:3 [indentation] wrong indentation: expected 4 but found 2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.0960234Z ##[error]343:3 [indentation] wrong indentation: expected 4 but found 2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.0961610Z ##[error]402:7 [indentation] wrong indentation: expected 8 but found 6
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.0962810Z ##[error]415:13 [indentation] wrong indentation: expected 14 but found 12
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.0964293Z ##[error]424:15 [indentation] wrong indentation: expected 16 but found 14
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.0965579Z ##[error]427:9 [indentation] wrong indentation: expected 10 but found 8
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.0966925Z ##[error]480:9 [indentation] wrong indentation: expected 10 but found 8
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.0968101Z ##[error]529:7 [indentation] wrong indentation: expected 8 but found 6
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.0968945Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.0969088Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.1012524Z Some yamllint warnings are expected for Helm templates
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.1027350Z Found resource: ServiceAccount
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.1034563Z Found resource: PersistentVolumeClaim
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.1040882Z Found resource: ConfigMap
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.1048234Z Found resource: Deployment
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.1054589Z Found resource: Service
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.2338103Z backend target compatibility: 8 target forms and 9 evidence contracts verified
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.2383548Z Backend target compatibility rendering verified
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:14.3605522Z Model deployment and recipe binding rendering verified
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:18.4989421Z {"check": "check_standalone_default", "status": "ok"}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:18.4989987Z {"check": "check_extproc", "status": "ok"}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:18.4990417Z {"check": "check_extproc_target_port", "status": "ok"}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:18.4990745Z {"check": "check_extproc_grpc_tls", "status": "ok"}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:18.4991132Z {"check": "check_listener_ports_fail_closed", "status": "ok"}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:18.4991482Z {"check": "check_listener_tls", "status": "ok"}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:18.4991867Z {"check": "check_cli_kubernetes_values", "status": "ok"}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:18.4992201Z {"check": "check_dashboard_and_ingress", "status": "ok"}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:18.4992613Z {"check": "check_config_override_version", "status": "ok"}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:18.5050700Z Standalone and extproc gateway modes verified
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.1244202Z test_the_selector_finds_only_the_primary_service_under_any_name (test_service_ports.RouterServiceSelectorTest.test_the_selector_finds_only_the_primary_service_under_any_name) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.2645040Z test_duplicate_check_uses_rendered_port_and_default_protocol (test_service_ports.ServicePortsTest.test_duplicate_check_uses_rendered_port_and_default_protocol) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.3412785Z test_exposed_ports_can_match_target_ports_and_other_services (test_service_ports.ServicePortsTest.test_exposed_ports_can_match_target_ports_and_other_services) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.4099165Z test_extproc_rejects_a_grpc_port_duplicated_by_the_api (test_service_ports.ServicePortsTest.test_extproc_rejects_a_grpc_port_duplicated_by_the_api) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.5710849Z test_same_port_with_different_protocols_is_allowed (test_service_ports.ServicePortsTest.test_same_port_with_different_protocols_is_allowed) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.6402125Z test_standalone_checks_every_effective_listener (test_service_ports.ServicePortsTest.test_standalone_checks_every_effective_listener) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.7107689Z test_standalone_rejects_a_listener_port_duplicated_by_the_api (test_service_ports.ServicePortsTest.test_standalone_rejects_a_listener_port_duplicated_by_the_api) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.7109003Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.7109414Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.7110304Z Ran 7 tests in 1.098s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.7110606Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.7110781Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.8663900Z test_longest_release_name_fits_every_service (test_service_names.ServiceNamesTest.test_longest_release_name_fits_every_service) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:19.9685066Z test_name_override_fits_every_service (test_service_names.ServiceNamesTest.test_name_override_fits_every_service) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:20.5780757Z test_names_that_already_fit_are_unchanged (test_service_names.ServiceNamesTest.test_names_that_already_fit_are_unchanged) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:20.6858625Z test_references_reach_the_shortened_services (test_service_names.ServiceNamesTest.test_references_reach_the_shortened_services) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:20.7885106Z test_release_named_after_the_chart_keeps_its_names (test_service_names.ServiceNamesTest.test_release_named_after_the_chart_keeps_its_names) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:21.0817718Z test_release_names_from_the_issue_install_every_service (test_service_names.ServiceNamesTest.test_release_names_from_the_issue_install_every_service) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:21.2835571Z test_shortened_name_cannot_take_the_primary_service_name (test_service_names.ServiceNamesTest.test_shortened_name_cannot_take_the_primary_service_name) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:21.3789296Z test_shortened_name_drops_a_dash_left_at_the_cut (test_service_names.ServiceNamesTest.test_shortened_name_drops_a_dash_left_at_the_cut) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:21.5865832Z test_shortened_names_differ_between_releases (test_service_names.ServiceNamesTest.test_shortened_names_differ_between_releases) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:21.5867054Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:21.5867723Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:21.5868587Z Ran 9 tests in 1.823s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:21.5868917Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:21.5869279Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:21.8505564Z test_custom_target_port_reaches_the_backend (test_dashboard_port.DashboardPortTest.test_custom_target_port_reaches_the_backend) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:21.9568561Z test_default_port_is_passed_to_the_backend (test_dashboard_port.DashboardPortTest.test_default_port_is_passed_to_the_backend) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.0617663Z test_env_from_cannot_move_the_port (test_dashboard_port.DashboardPortTest.test_env_from_cannot_move_the_port) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.2725429Z test_explicit_default_port_renders_like_the_default (test_dashboard_port.DashboardPortTest.test_explicit_default_port_renders_like_the_default) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.2726271Z test_extra_env_cannot_move_the_port (test_dashboard_port.DashboardPortTest.test_extra_env_cannot_move_the_port)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.4861314Z Images before #7705 ignored DASHBOARD_PORT, so a release may set it. ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.4861965Z test_image_reads_the_port_from_the_environment (test_dashboard_port.DashboardPortTest.test_image_reads_the_port_from_the_environment)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.4863239Z The chart's env only works while the image leaves -port unset. ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.5920472Z test_target_port_given_as_a_string (test_dashboard_port.DashboardPortTest.test_target_port_given_as_a_string) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.5921473Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.5922032Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.5922790Z Ran 7 tests in 0.956s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.5923319Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.5923517Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.7365852Z test_an_extra_mount_replaces_the_chart_volume (test_data_volume.DataVolumeTest.test_an_extra_mount_replaces_the_chart_volume) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:22.8311077Z test_default_is_a_writable_empty_dir_beside_a_read_only_root (test_data_volume.DataVolumeTest.test_default_is_a_writable_empty_dir_beside_a_read_only_root) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:23.0241988Z test_documented_values_put_the_data_directory_on_a_claim (test_data_volume.DataVolumeTest.test_documented_values_put_the_data_directory_on_a_claim) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:23.1189834Z test_existing_claim_is_mounted_without_a_new_one (test_data_volume.DataVolumeTest.test_existing_claim_is_mounted_without_a_new_one) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:23.4514162Z test_install_note_warns_only_about_files_in_an_empty_dir (test_data_volume.DataVolumeTest.test_install_note_warns_only_about_files_in_an_empty_dir) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:23.5472533Z test_persistence_renders_and_mounts_a_claim (test_data_volume.DataVolumeTest.test_persistence_renders_and_mounts_a_claim) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:23.7536261Z test_schema_rejects_unknown_keys_and_read_only_access (test_data_volume.DataVolumeTest.test_schema_rejects_unknown_keys_and_read_only_access) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:23.7537170Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:23.7537461Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:23.7537947Z Ran 7 tests in 1.112s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:23.7538151Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:23.7538289Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:25.5851462Z test_auto_mode_reads_the_claim (test_model_claim_rollout.ModelClaimRolloutTest.test_auto_mode_reads_the_claim) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:25.7621264Z test_exclusive_model_claim_recreates_the_pod (test_model_claim_rollout.ModelClaimRolloutTest.test_exclusive_model_claim_recreates_the_pod) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:26.5570540Z test_existing_claim_upgrade_works_without_permission_to_read_the_claim (test_model_claim_rollout.ModelClaimRolloutTest.test_existing_claim_upgrade_works_without_permission_to_read_the_claim) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:26.7225726Z test_managed_model_claim_defaults_to_read_write_once (test_model_claim_rollout.ModelClaimRolloutTest.test_managed_model_claim_defaults_to_read_write_once) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.1505878Z test_other_model_storage_keeps_default_rollout (test_model_claim_rollout.ModelClaimRolloutTest.test_other_model_storage_keeps_default_rollout) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.1506354Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.1506515Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.1507002Z Ran 5 tests in 3.333s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.1507129Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.1507236Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.2978105Z test_a_lifecycle_replaces_the_default_pre_stop_hook (test_shutdown_grace.ShutdownGraceTest.test_a_lifecycle_replaces_the_default_pre_stop_hook) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.3913803Z test_a_null_grace_period_keeps_the_kubernetes_default (test_shutdown_grace.ShutdownGraceTest.test_a_null_grace_period_keeps_the_kubernetes_default) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.4852285Z test_an_empty_lifecycle_turns_the_pre_stop_delay_off (test_shutdown_grace.ShutdownGraceTest.test_an_empty_lifecycle_turns_the_pre_stop_delay_off) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.5800330Z test_an_explicit_zero_grace_period_reaches_the_router_pod (test_shutdown_grace.ShutdownGraceTest.test_an_explicit_zero_grace_period_reaches_the_router_pod) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.6751324Z test_defaults_keep_serving_until_the_service_drops_the_pod (test_shutdown_grace.ShutdownGraceTest.test_defaults_keep_serving_until_the_service_drops_the_pod) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.7700151Z test_grace_period_and_pre_stop_hook_reach_the_router_pod (test_shutdown_grace.ShutdownGraceTest.test_grace_period_and_pre_stop_hook_reach_the_router_pod) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.7700811Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.7701020Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.7701390Z Ran 6 tests in 0.567s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.7701522Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.7701665Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.9284275Z test_router_hpa_selector_cannot_select_dashboard_pods (test_router_hpa_selector.RouterHPASelectorTest.test_router_hpa_selector_cannot_select_dashboard_pods) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.9284973Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.9285278Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.9285619Z Ran 1 test in 0.109s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.9285770Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:27.9285871Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.0758106Z test_the_config_writers_may_update_only_the_key_secret (test_key_secret.KeySecretTest.test_the_config_writers_may_update_only_the_key_secret) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.1820415Z test_the_router_loads_the_key_secret_and_both_writers_name_it (test_key_secret.KeySecretTest.test_the_router_loads_the_key_secret_and_both_writers_name_it) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.1820983Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.1821171Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.1821532Z Ran 2 tests in 0.204s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.1821955Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.1822064Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.3070930Z test_conflicting_management_target_port_fails_render (test_dashboard_management.DashboardManagementTest.test_conflicting_management_target_port_fails_render) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.4128092Z test_dashboard_image_uses_the_global_registry (test_dashboard_management.DashboardManagementTest.test_dashboard_image_uses_the_global_registry) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.5196320Z test_dashboard_management_opt_out_preserves_custom_setup (test_dashboard_management.DashboardManagementTest.test_dashboard_management_opt_out_preserves_custom_setup) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.6301883Z test_dashboard_management_uses_defaults_without_a_values_block (test_dashboard_management.DashboardManagementTest.test_dashboard_management_uses_defaults_without_a_values_block) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.7417586Z test_dashboard_uses_authenticated_management_service (test_dashboard_management.DashboardManagementTest.test_dashboard_uses_authenticated_management_service) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:28.8518527Z test_dashboard_uses_existing_secret_and_preserves_auth (test_dashboard_management.DashboardManagementTest.test_dashboard_uses_existing_secret_and_preserves_auth) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.0713968Z test_managed_auth_rejects_manual_credential_and_flag_overrides (test_dashboard_management.DashboardManagementTest.test_managed_auth_rejects_manual_credential_and_flag_overrides) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.1693099Z test_router_only_keeps_management_local (test_dashboard_management.DashboardManagementTest.test_router_only_keeps_management_local) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.1693759Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.1694152Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.1694512Z Ran 8 tests in 0.937s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.1694670Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.1694794Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.3151126Z test_a_config_arg_is_allowed_when_live_reload_is_off (test_config_live_reload.ConfigLiveReloadTest.test_a_config_arg_is_allowed_when_live_reload_is_off) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.4108063Z test_a_router_live_config_mount_is_allowed_when_live_reload_is_off (test_config_live_reload.ConfigLiveReloadTest.test_a_router_live_config_mount_is_allowed_when_live_reload_is_off) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.5164449Z test_dashboard_live_config_mount_is_allowed_when_live_reload_is_off (test_config_live_reload.ConfigLiveReloadTest.test_dashboard_live_config_mount_is_allowed_when_live_reload_is_off) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.6369069Z test_live_reload_mounts_the_configmap_directory_and_reports_a_refreshing_mount (test_config_live_reload.ConfigLiveReloadTest.test_live_reload_mounts_the_configmap_directory_and_reports_a_refreshing_mount) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.8483700Z test_live_reload_rejects_a_router_arg_that_overrides_the_live_config (test_config_live_reload.ConfigLiveReloadTest.test_live_reload_rejects_a_router_arg_that_overrides_the_live_config) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.9187051Z test_live_reload_rejects_a_router_extra_volume_mount_at_the_live_config_path (test_config_live_reload.ConfigLiveReloadTest.test_live_reload_rejects_a_router_extra_volume_mount_at_the_live_config_path) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:29.9933310Z test_live_reload_rejects_dashboard_persistence_at_the_live_config_path (test_config_live_reload.ConfigLiveReloadTest.test_live_reload_rejects_dashboard_persistence_at_the_live_config_path) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.0884618Z test_live_reload_without_a_dashboard_still_renders_the_router_mount (test_config_live_reload.ConfigLiveReloadTest.test_live_reload_without_a_dashboard_still_renders_the_router_mount) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.1952398Z test_the_default_render_keeps_the_subpath_mounts_and_rollout (test_config_live_reload.ConfigLiveReloadTest.test_the_default_render_keeps_the_subpath_mounts_and_rollout) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.1952909Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.1953445Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.1953788Z Ran 9 tests in 0.977s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.1953944Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.1954271Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.3314304Z test_default_hostname_is_unchanged (test_dashboard_httproute.DashboardHTTPRouteTest.test_default_hostname_is_unchanged) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.4171341Z test_empty_hostname_omits_hostnames (test_dashboard_httproute.DashboardHTTPRouteTest.test_empty_hostname_omits_hostnames) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.5018456Z test_hostname_renders_as_the_only_entry (test_dashboard_httproute.DashboardHTTPRouteTest.test_hostname_renders_as_the_only_entry) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.5019102Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.5019266Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.5019738Z Ran 3 tests in 0.257s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.5019862Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.5019974Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.8184363Z test_rendered_grafana_config (test_grafana_live.HelmGrafanaLiveTests.test_rendered_grafana_config) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:30.9102801Z test_failed_local_render_does_not_apply_grafana (test_grafana_live.OpenShiftGrafanaLiveTests.test_failed_local_render_does_not_apply_grafana) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:31.6108700Z test_script_default_override_and_clear (test_grafana_live.OpenShiftGrafanaLiveTests.test_script_default_override_and_clear) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:31.6582615Z test_dashboards_do_not_query_retired_metric_families (test_grafana_live.StaticGrafanaDashboardTests.test_dashboards_do_not_query_retired_metric_families) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.0536304Z test_defaults_and_kustomize_overrides (test_grafana_live.StaticGrafanaLiveTests.test_defaults_and_kustomize_overrides) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.0536804Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.0537150Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.0537517Z Ran 5 tests in 1.500s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.0537644Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.0537781Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.0972681Z test_a_cache_hit_downloads_nothing (test_fetch_dependencies.FetchDependenciesTests.test_a_cache_hit_downloads_nothing) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.1163540Z test_a_failed_repository_add_is_retried (test_fetch_dependencies.FetchDependenciesTests.test_a_failed_repository_add_is_retried) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.1200166Z test_configured_repositories_are_not_added_again (test_fetch_dependencies.FetchDependenciesTests.test_configured_repositories_are_not_added_again) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.1738303Z test_fails_with_a_clear_error_after_the_last_attempt (test_fetch_dependencies.FetchDependenciesTests.test_fails_with_a_clear_error_after_the_last_attempt) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.2147063Z test_retries_with_doubling_backoff_until_a_download_succeeds (test_fetch_dependencies.FetchDependenciesTests.test_retries_with_doubling_backoff_until_a_download_succeeds) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.2147690Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.2148089Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.2148567Z Ran 5 tests in 0.119s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.2148723Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.2148835Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.3507987Z test_explicit_latest_overrides_a_versioned_default (test_production_images.ProductionImageTests.test_explicit_latest_overrides_a_versioned_default) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:32.5859393Z test_installs_with_both_pinned_tags (test_production_images.ProductionImageTests.test_installs_with_both_pinned_tags) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:33.0965535Z test_preserves_quoted_spaces_in_preflight_and_install (test_production_images.ProductionImageTests.test_preserves_quoted_spaces_in_preflight_and_install) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:33.5906997Z test_rejects_before_installing_if_either_tag_is_unpinned (test_production_images.ProductionImageTests.test_rejects_before_installing_if_either_tag_is_unpinned) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:33.8231400Z test_versioned_chart_supplies_both_tags (test_production_images.ProductionImageTests.test_versioned_chart_supplies_both_tags) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:33.8232522Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:33.8232880Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:33.8233817Z Ran 5 tests in 1.562s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:33.8234130Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:33.8234341Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:33.8732864Z test_a_crafted_namespace_cannot_land_on_a_verbatim_name (test_cluster_rbac.ClusterRBACTest.test_a_crafted_namespace_cannot_land_on_a_verbatim_name)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:34.2483390Z Release "semantic-router" with a long namespace shortens the name, ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:34.3428722Z test_a_fullname_override_still_carries_the_release_namespace (test_cluster_rbac.ClusterRBACTest.test_a_fullname_override_still_carries_the_release_namespace) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:34.7187707Z test_a_long_release_name_keeps_two_namespaces_distinct (test_cluster_rbac.ClusterRBACTest.test_a_long_release_name_keeps_two_namespaces_distinct) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:34.7189144Z test_a_release_and_namespace_pair_that_reads_the_same_stays_distinct (test_cluster_rbac.ClusterRBACTest.test_a_release_and_namespace_pair_that_reads_the_same_stays_distinct)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:35.0936196Z Release "semantic-router" in namespace "west-blue" must render a ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:35.1851342Z test_rbac_create_false_renders_no_cluster_objects (test_cluster_rbac.ClusterRBACTest.test_rbac_create_false_renders_no_cluster_objects) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:35.5605109Z test_same_release_name_in_two_namespaces_yields_distinct_objects (test_cluster_rbac.ClusterRBACTest.test_same_release_name_in_two_namespaces_yields_distinct_objects) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:35.7488488Z test_the_binding_points_at_the_matching_role_and_service_account (test_cluster_rbac.ClusterRBACTest.test_the_binding_points_at_the_matching_role_and_service_account) ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:35.7489351Z test_two_pairs_whose_parts_spell_one_string_stay_distinct (test_cluster_rbac.ClusterRBACTest.test_two_pairs_whose_parts_spell_one_string_stay_distinct)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:35.9378173Z A release name and a fullnameOverride can both carry dots, so ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:35.9379256Z test_two_releases_in_one_namespace_stay_distinct (test_cluster_rbac.ClusterRBACTest.test_two_releases_in_one_namespace_stay_distinct)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1282762Z Two releases installed side by side in the same Helm namespace can ... ok
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1283628Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1284270Z ----------------------------------------------------------------------
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1284958Z Ran 9 tests in 2.255s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1285248Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1285405Z OK
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1375394Z ^[[0;32m[SUCCESS]^[[0m  Helm CI validation completed successfully
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1375887Z make[1]: Leaving directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1419238Z ##[group]Run make check-go-mod-tidy vet
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1419606Z ^[[36;1mmake check-go-mod-tidy vet^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1448634Z shell: /usr/bin/bash -e {0}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1448979Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1449210Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1449491Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1449715Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1450011Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1514879Z make[1]: Entering directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1734758Z ^[[0;32m==================> Running check-go-mod-tidy ============> ... ^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1738023Z Checking go mod tidy for all Go modules...
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.1741604Z Checking src/semantic-router...
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.2397103Z go: downloading gopkg.in/yaml.v2 v2.4.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.4530811Z go: downloading github.com/stretchr/testify v1.11.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.5280180Z go: downloading go.uber.org/zap v1.27.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.6136795Z go: downloading gopkg.in/yaml.v3 v3.0.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.8567218Z go: downloading k8s.io/apimachinery v0.34.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.9404520Z go: downloading github.com/google/uuid v1.6.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:36.9792355Z go: downloading golang.org/x/sys v0.47.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:37.1158544Z go: downloading github.com/milvus-io/milvus-sdk-go/v2 v2.4.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:37.4320058Z go: downloading github.com/openai/openai-go v1.12.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:37.4670531Z go: downloading github.com/alicebob/miniredis/v2 v2.39.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:37.4974098Z go: downloading github.com/qdrant/go-client v1.17.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:37.5192299Z go: downloading github.com/pemistahl/lingua-go v1.4.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:37.6470029Z go: downloading github.com/prometheus/client_golang v1.23.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:37.6879318Z go: downloading github.com/redis/go-redis/v9 v9.17.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:37.7245548Z go: downloading k8s.io/api v0.34.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:37.8753513Z go: downloading github.com/valkey-io/valkey-glide/go/v2 v2.6.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:37.9934706Z go: downloading k8s.io/client-go v0.34.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:38.2744448Z go: downloading github.com/tidwall/gjson v1.18.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:38.3354644Z go: downloading golang.org/x/net v0.58.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:38.3982491Z go: downloading golang.org/x/sync v0.22.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:38.4150875Z go: downloading google.golang.org/grpc v1.83.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:38.5071579Z go: downloading sigs.k8s.io/yaml v1.6.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:38.6169346Z go: downloading github.com/onsi/ginkgo/v2 v2.23.4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:38.7612618Z go: downloading github.com/onsi/gomega v1.38.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:38.9411153Z go: downloading github.com/prometheus/client_model v0.6.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:38.9582833Z go: downloading github.com/tidwall/sjson v1.2.5
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:38.9693826Z go: downloading github.com/invopop/jsonschema v0.13.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.0090668Z go: downloading github.com/alecthomas/participle/v2 v2.1.4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.0251268Z go: downloading github.com/google/go-cmp v0.7.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.1878739Z go: downloading sigs.k8s.io/controller-runtime v0.22.4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.2557437Z go: downloading github.com/envoyproxy/go-control-plane/envoy v1.37.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.2562071Z go: downloading go.opentelemetry.io/otel v1.44.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.6083701Z go: downloading github.com/lib/pq v1.10.9
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.6084325Z go: downloading go.opentelemetry.io/otel/trace v1.44.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.6252455Z go: downloading go.opentelemetry.io/otel/sdk v1.44.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.6451642Z go: downloading github.com/fsnotify/fsnotify v1.9.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.6797726Z go: downloading github.com/milvus-io/milvus-proto/go-api/v2 v2.4.10-0.20240819025435-512e3b98866a
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.6942148Z go: downloading google.golang.org/protobuf v1.36.11
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.8494086Z go: downloading github.com/oapi-codegen/runtime v1.1.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.9261401Z go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.34.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.9322066Z go: downloading go.opentelemetry.io/otel/exporters/stdout/stdouttrace v1.38.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.9333465Z go: downloading go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.38.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:39.9652154Z go: downloading github.com/klauspost/compress v1.20.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:40.0515212Z go: downloading github.com/pkoukk/tiktoken-go-loader v0.0.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:40.0615355Z go: downloading golang.org/x/text v0.41.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:40.6636853Z go: downloading go.uber.org/multierr v1.11.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:40.7451749Z go: downloading gopkg.in/check.v1 v1.0.0-20201130134442-10cb98267c6c
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:40.7452224Z go: downloading go.uber.org/goleak v1.3.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:40.8975536Z go: downloading github.com/gogo/protobuf v1.3.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:40.9082339Z go: downloading k8s.io/utils v0.0.0-20250604170112-4c0f3b243397
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:40.9196791Z go: downloading sigs.k8s.io/randfill v1.0.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:40.9352547Z go: downloading k8s.io/klog/v2 v2.130.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:40.9518637Z go: downloading sigs.k8s.io/structured-merge-diff/v6 v6.3.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.1494348Z go: downloading github.com/cockroachdb/errors v1.9.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.1767937Z go: downloading github.com/golang/protobuf v1.5.4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.1793871Z go: downloading github.com/grpc-ecosystem/go-grpc-middleware v1.3.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.1930498Z go: downloading github.com/go-faker/faker/v4 v4.1.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.1977124Z go: downloading google.golang.org/grpc/examples v0.0.0-20220617181431-3e7b97febc7f
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.1986802Z go: downloading github.com/yuin/gopher-lua v1.1.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.3169619Z go: downloading github.com/beorn7/perks v1.0.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.3224731Z go: downloading github.com/cespare/xxhash/v2 v2.3.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.3291420Z go: downloading github.com/prometheus/common v0.65.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.3483947Z go: downloading github.com/prometheus/procfs v0.16.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.3539475Z go: downloading github.com/dgryski/go-rendezvous v0.0.0-20200823014737-9f7001d12a5f
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.3583964Z go: downloading github.com/bsm/ginkgo/v2 v2.12.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.3678772Z go: downloading github.com/bsm/gomega v1.27.10
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.3817291Z go: downloading github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.3894681Z go: downloading github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.3947113Z go: downloading github.com/shopspring/decimal v1.3.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.3951206Z go: downloading golang.org/x/exp v0.0.0-20240719175910-8a7402abbf56
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.4010639Z go: downloading github.com/tidwall/match v1.1.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.4072683Z go: downloading github.com/tidwall/pretty v1.2.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5079495Z go: downloading go.yaml.in/yaml/v2 v2.4.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5080506Z go: downloading go.yaml.in/yaml/v3 v3.0.4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5180507Z go: downloading github.com/go-logr/logr v1.4.3
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5198974Z go: downloading github.com/kylelemons/godebug v1.1.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5274438Z go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260526163538-3dc84a4a5aaa
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5338728Z go: downloading github.com/wk8/go-ordered-map/v2 v2.1.8
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5417711Z go: downloading github.com/alecthomas/assert/v2 v2.11.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5422612Z go: downloading github.com/alecthomas/repr v0.4.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5541406Z go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5560224Z go: downloading github.com/spf13/pflag v1.0.6
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5587021Z go: downloading golang.org/x/term v0.45.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5662041Z go: downloading github.com/google/gofuzz v1.2.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5678155Z go: downloading github.com/evanphx/json-patch/v5 v5.9.11
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5727519Z go: downloading gopkg.in/evanphx/json-patch.v4 v4.12.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5739205Z go: downloading k8s.io/apiextensions-apiserver v0.34.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5787194Z go: downloading github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5956250Z go: downloading github.com/envoyproxy/protoc-gen-validate v1.3.3
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.5956881Z go: downloading github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.6799847Z go: downloading go.opentelemetry.io/otel/metric v1.44.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.6808802Z go: downloading go.opentelemetry.io/otel/sdk/metric v1.44.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.7025372Z go: downloading github.com/go-logr/stdr v1.2.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.7039912Z go: downloading github.com/apapsch/go-jsonmerge/v2 v2.0.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.7074093Z go: downloading go.opentelemetry.io/proto/otlp v1.9.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.7206039Z go: downloading github.com/kr/pretty v0.3.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.7432351Z go: downloading gopkg.in/inf.v0 v0.9.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.7485197Z go: downloading sigs.k8s.io/json v0.0.0-20241014173422-cfa47c3a1cc8
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.7693983Z go: downloading github.com/json-iterator/go v1.1.12
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.8354264Z go: downloading github.com/cockroachdb/logtags v0.0.0-20211118104740-dabe8e521a4f
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.8401778Z go: downloading github.com/cockroachdb/redact v1.1.3
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.8480791Z go: downloading github.com/getsentry/sentry-go v0.12.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.8494064Z go: downloading github.com/stretchr/objx v0.5.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.8774234Z go: downloading github.com/google/gnostic-models v0.7.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.8774912Z go: downloading k8s.io/kube-openapi v0.0.0-20250710124328-f3f2b991d03b
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.8982774Z go: downloading go.uber.org/automaxprocs v1.6.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.9101807Z go: downloading github.com/bahlo/generic-list-go v0.2.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.9150724Z go: downloading github.com/buger/jsonparser v1.1.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.9153434Z go: downloading github.com/mailru/easyjson v0.7.7
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.9214152Z go: downloading github.com/hexops/gotextdiff v1.0.3
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.9323738Z go: downloading github.com/fxamacker/cbor/v2 v2.9.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.9333901Z go: downloading golang.org/x/oauth2 v0.36.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.9874413Z go: downloading golang.org/x/time v0.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.9928767Z go: downloading github.com/go-logr/zapr v1.3.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:41.9975312Z go: downloading gomodules.xyz/jsonpatch/v2 v2.4.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.0390760Z go: downloading github.com/pkg/errors v0.9.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.0391186Z go: downloading go.opentelemetry.io/auto/sdk v1.2.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.0391689Z go: downloading github.com/cenkalti/backoff/v4 v4.3.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.0426834Z go: downloading github.com/grpc-ecosystem/grpc-gateway/v2 v2.27.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.0472433Z go: downloading github.com/kr/text v0.2.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.0479760Z go: downloading github.com/rogpeppe/go-internal v1.14.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.0591158Z go: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.0645050Z go: downloading github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.0841869Z go: downloading github.com/go-task/slim-sprig/v3 v3.0.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.0939835Z go: downloading golang.org/x/tools v0.48.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.1217701Z go: downloading github.com/x448/float16 v0.8.4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.1218366Z go: downloading github.com/go-errors/errors v1.0.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.1291286Z go: downloading github.com/pingcap/errors v0.11.4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.1291827Z go: downloading github.com/evanphx/json-patch v0.5.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.1360542Z go: downloading github.com/go-openapi/swag v0.23.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.1417937Z go: downloading github.com/go-openapi/jsonreference v0.20.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.1446731Z go: downloading gonum.org/v1/gonum v0.17.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.1457185Z go: downloading github.com/google/pprof v0.0.0-20250403155104-27863c87afa6
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.3352471Z go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20260526163538-3dc84a4a5aaa
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.3454665Z go: downloading github.com/google/btree v1.1.3
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.3455152Z go: downloading github.com/emicklei/go-restful/v3 v3.12.2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.3561582Z go: downloading github.com/go-openapi/jsonpointer v0.21.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.3568012Z go: downloading github.com/prashantv/gostub v1.1.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.3571690Z go: downloading github.com/josharian/intern v1.0.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.4587835Z src/semantic-router go mod tidy check passed
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.4597942Z make[2]: Entering directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.4605298Z make[3]: Entering directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.4825510Z ^[[0;32m==================> Running check-perf-go-mod-tidy ============> ... ^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.4828572Z Checking perf...
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.5575300Z go: downloading github.com/onsi/ginkgo v1.10.3
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.5628784Z go: downloading google.golang.org/protobuf v1.36.12
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.7104144Z go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260904194346-d0f1323225a4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.7195992Z go: downloading github.com/stretchr/objx v0.5.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.8804541Z perf go mod tidy check passed
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.8805093Z make[3]: Leaving directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.8806041Z make[2]: Leaving directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.8812704Z All go mod tidy checks passed
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:53:42.8819173Z ^[[0;32m==================> Running vet ============> ... ^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3004232Z make[1]: Leaving directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3006392Z make: Nothing to be done for 'vet'.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3064915Z ##[group]Run actions/setup-python@v5
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3065239Z with:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3065495Z   python-version: 3.12
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3065775Z   check-latest: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3067684Z   token: ***
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3067921Z   update-environment: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3068187Z   allow-prereleases: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3068469Z   freethreaded: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3068723Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3068958Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3069214Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3069473Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.3069779Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.4095835Z ##[group]Installed versions
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.6488045Z (node:22855) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.6488860Z (Use `node --trace-deprecation ...` to show where the warning was created)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.6489755Z Successfully set up CPython (3.12.16)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.6490546Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.6577182Z ##[group]Run python3 -m pip install PyYAML==6.0.3
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.6577590Z ^[[36;1mpython3 -m pip install PyYAML==6.0.3^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.7259374Z shell: /usr/bin/bash -e {0}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.7259682Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.7259915Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.7260208Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.7260453Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.7260832Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.7261217Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.7261588Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.7262009Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.7262354Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.7262745Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:42.7263055Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.0135119Z Collecting PyYAML==6.0.3
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.0143581Z   Using cached pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.0164283Z Using cached pyyaml-6.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.4161945Z Installing collected packages: PyYAML
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.4567028Z Successfully installed PyYAML-6.0.3
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.4573997Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.4574493Z [notice] A new release of pip is available: 26.3 -> 26.3.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5036356Z [notice] To update, run: pip install --upgrade pip
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5058995Z ##[group]Run make test-core-unit
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5059256Z ^[[36;1mmake test-core-unit^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5088424Z shell: /usr/bin/bash -e {0}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5088645Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5088811Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5088992Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5089180Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5089444Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5089783Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5090106Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5090401Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5090691Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5090989Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5091242Z   SR_TEST_MODE: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5091681Z   ROUTER_PROTECTION_REPORT: /home/runner/work/semantic-router/semantic-router/.agent-harness/agent-routing-protection/report.json
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5092102Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:48.5158794Z make[1]: Entering directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:55:49.8245455Z + go test -json -count=1 -timeout=20m -list ^(Test|Fuzz|Example) ./...
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T13:57:13.4742246Z + go test -json -count=1 -timeout=20m -skip ^(TestCache|TestCachingStoreEquivalentPoliciesShareVersionedEntry|TestCachingStoreRetrievalPolicyIsolation|TestCachingStoreUpdateInvalidatesStoredOwner|TestCachingStore_DelegatesToUnderlying|TestCachingStore_ForgetByScope_InvalidatesCache|TestCachingStore_Retrieve_EmptyResultsCached|TestCachingStore_Retrieve_MissThenHit|TestCachingStore_Store_InvalidatesCache|TestConfig|TestEmbeddingIdentityPostgresRegistry|TestExtProc|TestFusionWeightPolicy_LiveOllama|TestHybridCacheBasicOperations|TestHybridCacheEviction|TestHybridCacheLocalCacheHit|TestHybridExactCacheIntegrationDelegatesToMilvus|TestHybridSemanticPolarityStorageIntegration|TestHybridVsMilvusSmoke|TestMemoryEmbeddingIdentityPersistent|TestMilvusCacheIntegrationRejectsMismatchedDimensions|TestMilvusDeleteExpiredRowsKeepsUnexpiredRows|TestMilvusExactCacheIntegrationRoundTripAndPartitionIsolation|TestMilvusSemanticPolarityStorageIntegration|TestMilvusUpdateContract|TestNegationFalseHitRegressionInMemory|TestNewCachingStore_BackendLabel|TestOmniStorageIntegrationUsesArtifactDimensionAndIdentity|TestPostgresHarnessQueriesIntegration|TestPostgresMetadataIntegration|TestPostgresProviderCacheIntegration|TestPostgresQueryBeyondTenThousandIntegration|TestPostgresQueryRunIntegration|TestPostgresRegistry|TestPostgresRegistryReplicasStartTogether|TestPostgresReviewMetadataScanIntegration|TestPostgresReviewQueriesIntegration|TestPostgresRoutingMemoryScanIntegration|TestPostgresRunListIntegration|TestPostgresServedModelIntegration|TestPostgresStageTimingsIntegration|TestPostgresTimesIgnoreTheSessionTimeZoneIntegration|TestPostgresTurnQueriesIntegration|TestQdrantConcurrentReinforcementContract|TestQdrantDeleteExpiredRowsKeepsUnexpiredRows|TestQdrantExactCacheIntegrationRoundTripAndPartitionIsolation|TestQdrantListIntegrationCrossesOrderedScrollBatches|TestQdrantListIntegrationDistinctTimestampsCrossBatch|TestQdrantRetrieveReinforcementContract|TestQdrantSemanticEntriesOfOneSessionIDAllStayCached|TestQdrantSemanticEntriesWithSameRequestIDStayIsolated|TestQdrantSemanticPolarityStorageIntegration|TestQdrantUpdateContract|TestRecorderUTF8PostgresIntegration|TestRedisCacheVersionExcludesLegacyValuesAndPreservesLifecycle|TestRedisCache_InvalidateByUser_DeletesTrackedKeys|TestRedisCache_InvalidateByUser_EmptyUser_NoPanic|TestRedisCache_InvalidateByUser_ScopedToUser|TestRedisCache_SetThenGet_RoundTrip|TestRedisExactCacheIntegrationRoundTripAndPartitionIsolation|TestRedisExactCacheIntegration_ExpiredMetadataWithoutNativeTTL|TestRedisExactCacheIntegration_LegacyStringOverwrite|TestRedisExactCacheIntegration_MaxAge|TestRedisKeyPrefix|TestRedisRecoveryStoreRoundTripAndScopeIsolation|TestRedisSemanticPolarityIntegration|TestRedisSessionStoreMergeRoundTrip|TestRedisStoreCheckConnection|TestRedisStoreIsEnabled|TestRedisStoreValidation|TestTheRoutingMemoryIsSharedThroughValkey|TestValkeyCacheIntegration_AddEntry|TestValkeyCacheIntegration_AddPendingRequest|TestValkeyCacheIntegration_Close|TestValkeyCacheIntegration_ConcurrentOperations|TestValkeyCacheIntegration_ConnectionCheck|TestValkeyCacheIntegration_DisabledCache|TestValkeyCacheIntegration_EmptyQuery|TestValkeyCacheIntegration_ErrorScenarios|TestValkeyCacheIntegration_ExactExpiredMetadataWithoutNativeTTL|TestValkeyCacheIntegration_ExactMaxAge|TestValkeyCacheIntegration_ExactRoundTripAndPartitionIsolation|TestValkeyCacheIntegration_FLATIndexType|TestValkeyCacheIntegration_FindSimilar|TestValkeyCacheIntegration_FindSimilarWithThreshold|TestValkeyCacheIntegration_GetStats|TestValkeyCacheIntegration_IPMetricType|TestValkeyCacheIntegration_IndexCreation|TestValkeyCacheIntegration_IsEnabled|TestValkeyCacheIntegration_L2MetricType|TestValkeyCacheIntegration_LargeResponseBody|TestValkeyCacheIntegration_LegacyStringOverwrite|TestValkeyCacheIntegration_MultipleEntries|TestValkeyCacheIntegration_SpecialCharactersInQuery|TestValkeyCacheIntegration_StatsAccuracy|TestValkeyCacheIntegration_TTLExpiration|TestValkeyCacheIntegration_TTLZeroSkipsCaching|TestValkeyCacheIntegration_UpdateWithResponse|TestValkeyCacheIntegration_UpdateWithResponseSpecialChars|TestValkeyIndexInspectionPreservesPermissionError|TestValkeyRetrieveReinforcementContract|TestValkeySemanticPolarityIntegration|TestValkeyStoreInteg_CheckConnection|TestValkeyStoreInteg_ConcurrentAccess|TestValkeyStoreInteg_ConcurrentDuplicateID|TestValkeyStoreInteg_ConsolidateUser|TestValkeyStoreInteg_DisabledStore|TestValkeyStoreInteg_DuplicateKeys|TestValkeyStoreInteg_Forget|TestValkeyStoreInteg_ForgetByScope_MissingUserID|TestValkeyStoreInteg_ForgetByScope_UserOnly|TestValkeyStoreInteg_ForgetByScope_WithProjectFilter|TestValkeyStoreInteg_ForgetByScope_WithTypeFilter|TestValkeyStoreInteg_GetNotFound|TestValkeyStoreInteg_List|TestValkeyStoreInteg_List_MissingUserID|TestValkeyStoreInteg_Retrieve|TestValkeyStoreInteg_RetrieveEmpty|TestValkeyStoreInteg_RetrieveValidation|TestValkeyStoreInteg_RetrieveWithTypeFilter|TestValkeyStoreInteg_Retrieve_ProjectScopeWidensPastLegacyCandidates|TestValkeyStoreInteg_StoreAndGet|TestValkeyStoreInteg_StoreValidation|TestValkeyStoreInteg_TLS_BadCAPathConfig|TestValkeyStoreInteg_TLS_ConfigPropagation|TestValkeyStoreInteg_Update|TestValkeyStoreInteg_UpdateNotFound|TestValkeyStoreInteg_UserScopedIsolation|TestValkeyUpdateContract|TestVectorStore)$ ./cmd ./internal/extensiontest ./internal/testutil/storagetest ./pkg/admission ./internal/gatewayparity ./pkg/apiregistry ./pkg/catalog ./pkg/authz ./pkg/apiserver ./pkg/classification/lexical/internal/deunicode ./pkg/classification/lexical ./pkg/clientauth ./pkg/codexreview ./pkg/configsnapshot/historylock ./pkg/configschema ./pkg/configsnapshot ./pkg/decision ./pkg/embedding/vecmath ./pkg/dsl/editor ./pkg/dsl ./pkg/embedding ./pkg/extension ./pkg/fallback ./pkg/headers ./pkg/gateway ./pkg/inflight ./pkg/k8s/configwriter ./pkg/k8s ./pkg/latency ./pkg/kvtransfer ./pkg/logo ./pkg/llmprotocol ./pkg/masking ./pkg/match ./pkg/modeldownload ./pkg/milvus ./pkg/modelpricing ./pkg/modelruntime/binding ./pkg/modelruntime/connector ./pkg/modelruntime ./pkg/modelruntime/operatingpoint ./pkg/modelruntime/tasks ./pkg/modelruntime/serving ./pkg/nlgen ./pkg/modelservice ./pkg/observability/logging ./pkg/observability/profiling ./pkg/observability/metrics ./pkg/observability/tracing ./pkg/openapischema ./pkg/pluginruntime ./pkg/openai ./pkg/principal ./pkg/presets ./pkg/pooldiagnostics ./pkg/promptcompression ./pkg/protocolcodec ./pkg/ratelimit ./pkg/redisconn ./pkg/publicmodels ./pkg/responseapi ./pkg/retention ./pkg/routerreplay/redaction ./pkg/routing/budget ./pkg/routing ./pkg/routerruntime ./pkg/routing/graph ./pkg/routing/parity ./pkg/runtimemetrics ./pkg/routinginput ./pkg/runtimemetrics/vllmrouter ./pkg/selectiontrace ./pkg/selection ./pkg/selection/lookuptable ./pkg/sessionpolicy ./pkg/services ./pkg/sessiontools ./pkg/spendbudget ./pkg/startupstatus ./pkg/shadowdataset ./pkg/systemoneprotocol ./pkg/systemonecodec ./pkg/tokencount ./pkg/systemone ./pkg/tokencount/tokenizerspec ./pkg/tools ./pkg/trainingcontract ./pkg/turnselection ./pkg/utils/contentcoding ./pkg/utils/entropy ./pkg/upstream ./pkg/utils/http ./pkg/utils/imageurl ./pkg/utils/tls ./pkg/utils/valkey ./pkg/websearch ./pkg/websearch/duckduckgo ./pkg/cache ./pkg/config ./pkg/contextcompression ./pkg/extproc ./pkg/maskingregistry ./pkg/looper ./pkg/memory ./pkg/responsestore ./pkg/routerreplay ./pkg/routerreplay/store ./pkg/sessiontelemetry ./pkg/vectorstore
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0030989Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0031642Z === ./pkg/extproc failed
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0032032Z === RUN   TestAReplayRunLinksItsRoutingMemory
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0032563Z     router_routing_memory_turns_test.go:146: 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0035532Z         	Error Trace:	/home/runner/work/semantic-router/semantic-router/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0036409Z         	Error:      	Should NOT be empty, but was []
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0036948Z         	Test:       	TestAReplayRunLinksItsRoutingMemory
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0037407Z --- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0037970Z FAIL
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0038447Z FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	122.752s
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0039061Z 
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0040797Z Core test selection (shadow): 5 of 120 packages selected. Fallback: none. Failures outside the selection: github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc/TestAReplayRunLinksItsRoutingMemory (incomplete comparison: the run did not finish).
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0042921Z Traceback (most recent call last):
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0052593Z   File "/home/runner/work/semantic-router/semantic-router/tools/ci/run_core_tests.py", line 569, in <module>
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0053432Z     main()
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0053976Z   File "/home/runner/work/semantic-router/semantic-router/tools/ci/run_core_tests.py", line 559, in main
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0054511Z     evidence = execute_unit(args.output, env)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0054915Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0055472Z   File "/home/runner/work/semantic-router/semantic-router/tools/ci/run_core_tests.py", line 429, in execute_unit
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0056067Z     result = execute_selected_unit(output, env, selection)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0056513Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0057112Z   File "/home/runner/work/semantic-router/semantic-router/tools/ci/run_core_tests.py", line 495, in execute_selected_unit
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0057644Z     events = run_go(
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0057910Z              ^^^^^^^
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0058443Z   File "/home/runner/work/semantic-router/semantic-router/tools/ci/run_core_tests.py", line 54, in run_go
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0059085Z     raise ValueError(f"Go invocation failed; inspect {output}")
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0059716Z ValueError: Go invocation failed; inspect /home/runner/work/semantic-router/semantic-router/.agent-harness/core/unit/unit-0.jsonl
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0452931Z make[1]: *** [tools/make/build-run-test.mk:61: test-core-unit] Error 1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0453602Z make[1]: Leaving directory '/home/runner/work/semantic-router/semantic-router'
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0454401Z make: *** [Makefile:5: _run] Error 2
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0462209Z ##[error]Process completed with exit code 2.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0518798Z ##[group]Run actions/upload-artifact@v4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0519045Z with:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0519205Z   overwrite: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0519405Z   name: core-framework-evidence-attempt-1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0519640Z   path: .agent-harness/core/
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0519843Z   include-hidden-files: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0520043Z   if-no-files-found: error
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0520241Z   compression-level: 6
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0520409Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0520579Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0520751Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0520918Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0521195Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0521526Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0521873Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0522172Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0522503Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0522797Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.0523056Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.1799373Z (node:35981) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.1799928Z (Use `node --trace-deprecation ...` to show where the warning was created)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.1839786Z With the provided path, there will be 3 files uploaded
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.2987703Z Artifact name is valid!
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.2988263Z Root directory input is valid!
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.4638611Z Beginning upload of artifact content to blob storage
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.6737534Z (node:35981) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.7887954Z Uploaded bytes 1756135
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.8090450Z Finished uploading artifact content to blob storage!
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.8091055Z SHA256 digest of uploaded artifact zip is 3db89cb505cc2819c3a1d552f461b60c8e727297a662f47622ebe1e89d7c0b66
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:45.8091484Z Finalizing artifact upload
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1486374Z Artifact core-framework-evidence-attempt-1.zip successfully finalized. Artifact ID 16886903833
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1487080Z Artifact core-framework-evidence-attempt-1 has been successfully uploaded! Final size is 1756135 bytes. Artifact ID is 16886903833
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1491458Z Artifact download URL: https://github.com/vllm-project/semantic-router/actions/runs/49555678529/artifacts/16886903833
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1634770Z ##[group]Run actions/upload-artifact@v4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1635106Z with:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1635334Z   overwrite: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1635585Z   name: agent-routing-protection
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1635950Z   path: .agent-harness/agent-routing-protection/report.json
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1636337Z   include-hidden-files: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1636613Z   if-no-files-found: warn
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1636886Z   compression-level: 6
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1637120Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1637332Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1637565Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1637807Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1638176Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1638615Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1639088Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1639596Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1640029Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1640493Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.1640845Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.2912005Z (node:35994) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.2912807Z (Use `node --trace-deprecation ...` to show where the warning was created)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.2946538Z With the provided path, there will be 1 file uploaded
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.4094293Z Artifact name is valid!
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.4094721Z Root directory input is valid!
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.5792016Z Beginning upload of artifact content to blob storage
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.5927279Z (node:35994) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.6355119Z Uploaded bytes 2884
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.6554265Z Finished uploading artifact content to blob storage!
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.6554785Z SHA256 digest of uploaded artifact zip is c395d3094cbd0d8391d8aeb67171dbd7579f6121a3307d0fd7c5045874973641
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:46.6555306Z Finalizing artifact upload
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0180664Z Artifact agent-routing-protection.zip successfully finalized. Artifact ID 16887173734
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0181293Z Artifact agent-routing-protection has been successfully uploaded! Final size is 2884 bytes. Artifact ID is 16887173734
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0187048Z Artifact download URL: https://github.com/vllm-project/semantic-router/actions/runs/49555678529/artifacts/16887173734
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0320690Z ##[group]Run actions/upload-artifact@v4
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0320935Z with:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0321110Z   overwrite: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0321282Z   name: test-logs
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0321484Z   path: **/*.log
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	**/test-output.*
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	dist/helm/*.yaml
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0321725Z   retention-days: 7
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0322006Z   if-no-files-found: warn
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0322220Z   compression-level: 6
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0322427Z   include-hidden-files: false
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0322632Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0322806Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0322992Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0323378Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0323668Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0324011Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0324335Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0324692Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0324987Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0325299Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.0325559Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.1533890Z (node:36006) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.1534780Z (Use `node --trace-deprecation ...` to show where the warning was created)
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8173657Z ##[warning]No files were found with the provided path: **/*.log
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	**/test-output.*
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	dist/helm/*.yaml. No artifacts will be uploaded.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8282868Z ##[group]Run echo "::error::Test and build failed. Check the workflow run for details."
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8283517Z ^[[36;1mecho "::error::Test and build failed. Check the workflow run for details."^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8283914Z ^[[36;1mecho "To reproduce this job locally: make test-and-build-local"^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8284256Z ^[[36;1mecho "To run the baseline PR checks locally: make ci-full"^[[0m
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8312418Z shell: /usr/bin/bash -e {0}
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8312650Z env:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8312831Z   HELM_VERSION: v3.14.0
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8313021Z   CI: true
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8313344Z   CI_RUNNER_ENVIRONMENT: github-hosted
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8313656Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8314007Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8314339Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8314692Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8314992Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8315300Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8315559Z ##[endgroup]
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8360441Z ##[error]Test and build failed. Check the workflow run for details.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8361381Z To reproduce this job locally: make test-and-build-local
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8361760Z To run the baseline PR checks locally: make ci-full
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.8436729Z Post job cleanup.
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9064719Z [command]/usr/bin/git version
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9092927Z git version 2.56.1
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9116613Z Temporarily overriding HOME='/home/runner/work/_temp/ba8aca09-4e7e-4470-984e-a0d91ab387e2' before making global git config changes
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9117407Z Adding repository directory to the temporary git global config as a safe directory
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9120016Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/semantic-router/semantic-router
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9148131Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9172051Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9344130Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9369482Z http.https://github.com/.extraheader
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9376714Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9399413Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9564762Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9587084Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:47.9864707Z Cleaning up orphan processes
+CI / Tests / Components / Router / Router Contracts	UNKNOWN STEP	2026-12-15T14:00:48.0078236Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-go@v5, actions/setup-python@v5, actions/upload-artifact@v4, azure/setup-helm@v4, azure/setup-kubectl@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

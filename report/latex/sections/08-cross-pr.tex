@@ -1,0 +1,39 @@
+% ---------------------------------------------------------------
+\section{Cross-PR CI Evidence}
+\label{sec:crosspr}
+
+The same failure, at \code{router_routing_memory_turns_test.go:146} with \code{Should NOT be empty, but was []} under \code{go1.25.14 linux/amd64}, appears in each run of \autoref{tab:crosspr}.
+Each entry was checked in its own job log.
+
+\begingroup\small
+\begin{longtable}{@{}L{0.16}L{0.17}L{0.17}L{0.27}L{0.23}@{}}
+\caption{CI runs with the same failure. Times are UTC on 2026-12-15.}\label{tab:crosspr}\\
+\toprule
+\emph{Run} & \emph{Job} & \emph{Subject} & \emph{Tested merge (checked-out commit)} & \emph{Checkout / failure} \\
+\midrule
+\endfirsthead
+\toprule
+\emph{Run} & \emph{Job} & \emph{Subject} & \emph{Tested merge (checked-out commit)} & \emph{Checkout / failure} \\
+\midrule
+\endhead
+\run{49555678529} \cite{run9011} & \job{49555678529}{152581869335} & PR \pr{9011} & \sha{0ba5e1e5c} into \sha{e1e19724c} (\sha{1fbd975}) & 13:52:28 / 14:00:45 \\
+\run{49551219067} \cite{runMQa} & \job{49551219067}{152569036895} & Merge queue, \pr{8581}~\cite{pr8581} & \sha{ea05be814} into \sha{e1e19724c} (\sha{a5f05a2}) & 13:39:34 / 13:48:46 \\
+\run{49559104937} \cite{runMQb} & \job{49559104937}{152593950742} & Merge queue, \pr{8581} & \sha{905e058a7} into \sha{dc3768ecb} (\sha{545f749}) & 14:11:30 / 14:19:48 \\
+\run{49560943897} \cite{run9017} & \job{49560943897}{152600655370} & PR \pr{9017}~\cite{pr9017} & \sha{4f32ed191} into \sha{dc3768ecb} (\sha{c7d2a3c}) & 14:18:56 / 14:27:01 \\
+\run{49560531499} \cite{run9014} & \job{49560531499}{152599177935} & PR \pr{9014}~\cite{pr9014} & \sha{dc1d0b375} into \sha{dc3768ecb} (\sha{193fda7}) & 14:16:26 / 14:27:53 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\sha{dc3768ecb} is a later \code{main} commit that contains \sha{e1e19724c} and is itself contained in \sha{12de3aa74}.
+None of these pull requests touches \code{pkg/dsl}, \code{router_routing_memory_turns_test.go} or the Replay runs code.
+Their changed files, from \code{gh pr view --json files}, are:
+\begin{itemize}
+\item \pr{8581}: one jailbreak input test in \code{pkg/extproc};
+\item \pr{9017}: Chat response text-block handling in \code{pkg/protocolcodec}, and a cache test in \code{pkg/extproc};
+\item \pr{9014}: \code{config_source} validation in \code{pkg/config} and \code{pkg/apiserver}.
+\end{itemize}
+
+Run \run{49553715030} concluded \code{success}, but its Router Contracts job did not run, so it is not evidence either way.
+At the time of investigation, a GitHub search for \code{TestAReplayRunLinksItsRoutingMemory} found no open issue or pull request about the failure.
+The only match was \pr{8912}, which introduced the test.

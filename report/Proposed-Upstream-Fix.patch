@@ -1,0 +1,13 @@
+diff --git a/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go b/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go
+index ee64b61d72e7ade768d3007c1934479af65a4cc8..e858357e26978cb8e5d9c37e2ca5778bcdcb2072 100644
+--- a/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go
++++ b/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go
+@@ -142,7 +142,7 @@ func TestAReplayRunLinksItsRoutingMemory(t *testing.T) {
+ 	require.Equal(t, 200, replayAPIJSON(t, router, "/api/v1/observability/replays/run?session_id=cc-display", &run))
+ 	require.Equal(t, routingMemorySessionRef("cc-display"), run.Run.RoutingMemoryRef)
+ 	var runs routerreplay.RunListResponse
+-	require.Equal(t, 200, replayAPIJSON(t, router, "/api/v1/observability/replays/runs", &runs))
++	require.Equal(t, 200, replayAPIJSON(t, router, replayRunsEver, &runs))
+ 	require.NotEmpty(t, runs.Data)
+ 	for _, summary := range runs.Data {
+ 		require.Equal(t, routingMemorySessionRef(summary.SessionID), summary.RoutingMemoryRef)

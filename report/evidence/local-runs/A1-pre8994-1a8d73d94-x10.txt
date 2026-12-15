@@ -1,0 +1,32 @@
+## label:      A1-pre8994-1a8d73d94-x10
+## date (UTC): 2026-12-15T15:00:14Z
+## host:       macOS 14.2.1 (x86_64), Darwin 23.2.0
+## worktree:   <worktree:pre8994>
+## HEAD:       1a8d73d94083c0011cad76a4eff4342aaed25dcd  Fix backward pagination for vector store listings (#8963)
+## git status: 
+## toolchain:  go version go1.25.14 darwin/amd64
+## env:        GOTOOLCHAIN=go1.25.14 SR_TEST_MODE=true CGO_ENABLED=1
+$ cd src/semantic-router && go test -count=10 -run '^TestAReplayRunLinksItsRoutingMemory$' -v ./pkg/extproc
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+--- PASS: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+--- PASS: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+--- PASS: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+--- PASS: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+--- PASS: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+--- PASS: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+--- PASS: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+--- PASS: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+--- PASS: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+--- PASS: TestAReplayRunLinksItsRoutingMemory (0.01s)
+PASS
+ok  	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	10.424s
+EXIT_STATUS=0

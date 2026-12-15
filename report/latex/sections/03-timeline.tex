@@ -1,0 +1,43 @@
+% ---------------------------------------------------------------
+\section{Incident Timeline}
+\label{sec:timeline}
+
+\autoref{fig:timeline} and \autoref{tab:timeline} give the sequence of merges and CI runs on 2026-12-15.
+Times come from the GitHub API and the CI job logs listed in the last column.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/incident-timeline}
+\caption{Incident timeline, 2026-12-15 (UTC). Squares: merges to \texttt{main}. Open circles and the bar: CI activity of \#8994, all passing. Filled circles: failures of \texttt{TestAReplayRunLinksItsRoutingMemory}.}
+\label{fig:timeline}
+\end{figure}
+
+\begingroup\small
+\begin{longtable}{@{}L{0.13}L{0.62}L{0.25}@{}}
+\caption{Merge sequence and CI runs, 2026-12-15 (UTC).}\label{tab:timeline}\\
+\toprule
+\emph{Time (UTC)} & \emph{Event} & \emph{Evidence} \\
+\midrule
+\endfirsthead
+\toprule
+\emph{Time (UTC)} & \emph{Event} & \emph{Evidence} \\
+\midrule
+\endhead
+11:18:55 & Run \run{49527905064} of \pr{8994}~\cite{run8994}, attempt~1, starts. Its workflow uses \code{refs/pull/8994/merge} = \sha{78c5ac608}, the merge of \sha{037477309} into \sha{c576166e3}. & Attempts API; workflow log \\
+11:27:52 -- 11:38:48 & Attempt~1 Router Contracts job \job{49527905064}{152486337315} checks out \sha{78c5ac6} and succeeds. & Job log \\
+--- & None of \sha{c576166e3}, \sha{037477309} or \sha{78c5ac608} contains \sha{bec5b20ad} or the file \code{router_routing_memory_turns_test.go}. & \code{git merge-base --is-ancestor}; \code{git cat-file} \\
+11:49:16 & \pr{8912} is merged as \cTest{}, adding the test. & PR metadata \\
+13:01:03 & Attempt~2 starts. Its Resolve Contracts job \job{49527905064}{152547205502} checks out the same \sha{78c5ac608}; the run concludes \code{success}. & Attempts API; job log \\
+13:27:55 & \pr{8994} is merged as \cBase{}: the first commit that contains both the test and the \qty{24}{\hour} default. & PR metadata; ancestry \\
+13:39:34 & Merge-queue run \run{49551219067} for \pr{8581} checks out a merge into \sha{e1e19724c}; the test fails at 13:48:46, the first failure in the collected evidence. & Job log excerpt \\
+13:51:30 & Run \run{49555678529} of \pr{9011} is created. Its Router Contracts job checks out \cMerge{} at 13:52:28 and the test fails at 14:00:45. & Run summary; job log \\
+14:11 -- 14:28 & Runs \run{49559104937} (\pr{8581}, merge queue), \run{49560531499} (\pr{9014}) and \run{49560943897} (\pr{9017}) on base \sha{dc3768ecb}, a descendant of \sha{e1e19724c}, fail with the same assertion. & Job log excerpts \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+The test and the \qty{24}{\hour} default were first combined on \code{main} in \sha{e1e19724c}.
+No pre-merge CI run covered that combination.
+The run of \pr{8994} was created before \pr{8912} merged, and its second attempt reused the same merge commit, \sha{78c5ac608}.
+This describes the order of events only.
+Whether the repository requires a branch to be re-tested against its current base before merging was not examined.

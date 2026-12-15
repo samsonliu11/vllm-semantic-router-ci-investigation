@@ -1,0 +1,35 @@
+% ---------------------------------------------------------------
+\section{Executive Summary}
+\label{sec:summary}
+
+\paragraph{Scope.}
+This report examines why job \job{49555678529}{152581869335} of run \run{49555678529}~\cite{run9011} failed for pull request \pr{9011}.
+It asks whether the failure is attributable to that pull request, and which change resolves it.
+All evidence was collected on 2026-12-15.
+No test was re-run to produce this edition: every result below comes from the evidence index in \ref{app:evidence}.
+
+\paragraph{Principal findings.}
+\begin{enumerate}
+\item \textbf{Failure.}
+  The assertion \code{require.NotEmpty(t, runs.Data)} at \code{router_routing_memory_turns_test.go:146} received an empty list.
+  The assertion, line and message are identical in CI and in local reproduction.
+\item \textbf{Cause.}
+  The test, added by \pr{8912}, requests the runs list without a \code{since} parameter.
+  \pr{8994} changed an empty \code{since} to mean the last \qty{24}{\hour}.
+  The fixture's records are timestamped between 2026-11-16 09:00:00 and 09:00:21~UTC, so they fall outside that window on 2026-12-15.
+  \pr{8994} moved the other affected tests to \code{replayRunsEver}, but this test was not part of the code its CI tested.
+\item \textbf{Determinism under the tested conditions.}
+  With Go~1.25.14 and \code{SR_TEST_MODE=true} on 2026-12-15, the targeted test passed 20 of 20 runs on \cPre{}.
+  It failed every run on \cBase{} (0 of 30 passed), on \cMerge{} (0 of 30) and on \cMain{} (0 of 15).
+  Whole-package runs, in the default order and in three shuffled orders, gave the same result on both CI revisions.
+\item \textbf{Independence from \pr{9011}.}
+  The CI merge commit differs from its base only in eight files in \code{pkg/dsl}.
+  \code{pkg/extproc} has no build or test dependency on that package.
+  The same failure occurs in four other CI runs, for \pr{8581} (twice), \pr{9014} and \pr{9017}.
+\item \textbf{Fix.}
+  A one-line, test-only change that requests \code{replayRunsEver} makes the test pass, as validated locally on macOS (\autoref{sec:fix}).
+\end{enumerate}
+
+\paragraph{Recommendation.}
+No changes to \pr{9011} are indicated to resolve this specific CI failure.
+The upstream regression should be fixed in a separate change, after which the Router Contracts job of \pr{9011} should be re-run against a base that contains the fix.

@@ -1,0 +1,173 @@
+% references.bib -- report SR-CI-9011 (ASCII only, for the bibtex8 backend)
+
+% ----- Pull requests and issues -----------------------------------------
+@online{pr9011,
+  title        = {{[Bug] Preserve modelRef reasoning\_description during DSL round trips}},
+  organization = {vllm-project/semantic-router, pull request \#9011},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/pull/9011},
+}
+@online{pr8912,
+  title        = {{[Feature] Routing-memory API: each session's client protocol, each turn's failover, held tool requests and unscored reason, and the runs' routing\_memory\_ref}},
+  organization = {vllm-project/semantic-router, pull request \#8912, merged as bec5b20ad},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/pull/8912},
+}
+@online{pr8994,
+  title        = {{[Bug] Replay runs list: serve the last finished scan, refresh it in the background, and default to the last 24~h}},
+  organization = {vllm-project/semantic-router, pull request \#8994, merged as e1e19724c},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/pull/8994},
+}
+@online{issue8993,
+  title        = {{[Bug] The Replay runs list (Sessions) takes 15--21~s on a large Replay: default to the last 24~h, scan in the background}},
+  organization = {vllm-project/semantic-router, issue \#8993},
+  date         = {2026},
+  url          = {https://github.com/vllm-project/semantic-router/issues/8993},
+}
+@online{pr8581,
+  title        = {{[Test] Expand jailbreak classifier regression coverage across protocol codecs}},
+  organization = {vllm-project/semantic-router, pull request \#8581},
+  date         = {2026},
+  url          = {https://github.com/vllm-project/semantic-router/pull/8581},
+}
+@online{pr9014,
+  title        = {{[Bug] Refuse a global.router.config\_source other than file or kubernetes}},
+  organization = {vllm-project/semantic-router, pull request \#9014},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/pull/9014},
+}
+@online{pr9017,
+  title        = {{[Bug] Encode a Chat reply in several text blocks as one content string}},
+  organization = {vllm-project/semantic-router, pull request \#9017},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/pull/9017},
+}
+
+% ----- CI runs -----------------------------------------------------------
+@online{run9011,
+  title        = {{Pull Request run 49555678529, job 152581869335: CI / Tests / Components / Router / Router Contracts}},
+  organization = {GitHub Actions, vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/actions/runs/49555678529/job/152581869335},
+}
+@online{run8994,
+  title        = {{Run 49527905064 of pull request \#8994 (attempts 1 and 2)}},
+  organization = {GitHub Actions, vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/actions/runs/49527905064},
+}
+@online{runMQa,
+  title        = {{Merge-queue run 49551219067 for pull request \#8581, job 152569036895}},
+  organization = {GitHub Actions, vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/actions/runs/49551219067/job/152569036895},
+}
+@online{runMQb,
+  title        = {{Merge-queue run 49559104937 for pull request \#8581, job 152593950742}},
+  organization = {GitHub Actions, vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/actions/runs/49559104937/job/152593950742},
+}
+@online{run9017,
+  title        = {{Run 49560943897 of pull request \#9017, job 152600655370}},
+  organization = {GitHub Actions, vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/actions/runs/49560943897/job/152600655370},
+}
+@online{run9014,
+  title        = {{Run 49560531499 of pull request \#9014, job 152599177935}},
+  organization = {GitHub Actions, vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/actions/runs/49560531499/job/152599177935},
+}
+
+% ----- Commits -------------------------------------------------------------
+@online{commitTest,
+  title        = {{Commit bec5b20ad0b86dab4fd130f6b0aa045bedc26ee3 (merge of \#8912)}},
+  organization = {vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/commit/bec5b20ad0b86dab4fd130f6b0aa045bedc26ee3},
+}
+@online{commitBase,
+  title        = {{Commit e1e19724c35e854b1c4e2bc73d0f831c0f7d4857 (merge of \#8994)}},
+  organization = {vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/commit/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857},
+}
+@online{commitPre,
+  title        = {{Commit 1a8d73d94083c0011cad76a4eff4342aaed25dcd (first parent of e1e19724c)}},
+  organization = {vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/commit/1a8d73d94083c0011cad76a4eff4342aaed25dcd},
+}
+@online{commitMain,
+  title        = {{Commit 12de3aa741ae8e90b40cf8bb6afaf5b11bf46580 (main at the time of investigation)}},
+  organization = {vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/commit/12de3aa741ae8e90b40cf8bb6afaf5b11bf46580},
+}
+
+% ----- Source files at e1e19724c -------------------------------------------
+@online{srcTest,
+  title        = {{router\_routing\_memory\_turns\_test.go, lines 139--150, at e1e19724c}},
+  organization = {vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go#L139-L150},
+}
+@online{srcFixture,
+  title        = {{router\_replay\_run\_display\_test.go, lines 28--110, at e1e19724c}},
+  organization = {vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_replay_run_display_test.go#L28-L110},
+}
+@online{srcRuns,
+  title        = {{router\_replay\_runs.go, lines 20--96, at e1e19724c}},
+  organization = {vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_replay_runs.go#L20-L96},
+}
+@online{srcRunsTest,
+  title        = {{router\_replay\_runs\_test.go, lines 143--144, at e1e19724c}},
+  organization = {vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_replay_runs_test.go#L143-L144},
+}
+@online{srcFilter,
+  title        = {{router\_replay\_api.go, lines 355--366, at e1e19724c}},
+  organization = {vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_replay_api.go#L355-L366},
+}
+@online{srcWindow,
+  title        = {{router\_routing\_memory\_api.go, lines 84--104, at e1e19724c}},
+  organization = {vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_routing_memory_api.go#L84-L104},
+}
+@online{srcScans,
+  title        = {{router\_replay\_window\_scans.go, lines 40--70, at e1e19724c}},
+  organization = {vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router_replay_window_scans.go#L40-L70},
+}
+@online{srcRouter,
+  title        = {{router.go, lines 128--134, at e1e19724c}},
+  organization = {vllm-project/semantic-router},
+  date         = {2026-12-15},
+  url          = {https://github.com/vllm-project/semantic-router/blob/e1e19724c35e854b1c4e2bc73d0f831c0f7d4857/src/semantic-router/pkg/extproc/router.go#L128-L134},
+}
+
+% ----- Report template -------------------------------------------------------
+@online{norlabTemplate,
+  title        = {{Latex Template for technical reports (template-technicalReport), commit 44052b8b261759cbc19d536acdb0114f7a4c0a34}},
+  organization = {Northern Robotics Laboratory (NorLab), MIT License},
+  date         = {2020-04-28},
+  url          = {https://github.com/norlab-ulaval/template-technicalReport},
+}
+@online{norlabPractices,
+  title        = {{latexGoodPractices, commit 181a47e2dc13813148453dd086fe345458ad3221}},
+  organization = {Northern Robotics Laboratory (NorLab), MIT License},
+  date         = {2017-12-18},
+  url          = {https://github.com/norlab-ulaval/latexGoodPractices},
+}

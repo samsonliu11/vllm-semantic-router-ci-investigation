@@ -1,0 +1,20 @@
+## wt-fix = e1e19724c + the diff above, go version go1.25.14 darwin/amd64
+$ go test -count=20 -run '^TestAReplayRunLinksItsRoutingMemory$' -v ./pkg/extproc
+  12 --- PASS: TestAReplayRunLinksItsRoutingMemory (0.00s)
+   4 --- PASS: TestAReplayRunLinksItsRoutingMemory (0.01s)
+   2 --- PASS: TestAReplayRunLinksItsRoutingMemory (0.02s)
+   1 --- PASS: TestAReplayRunLinksItsRoutingMemory (0.03s)
+   1 --- PASS: TestAReplayRunLinksItsRoutingMemory (0.09s)
+   1 ok  	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	16.793s
+EXIT_STATUS=0
+$ go test -count=1 -run 'RoutingMemory|ReplayRun' ./pkg/extproc
+ok  	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	9.849s
+EXIT_STATUS=0
+$ go vet ./pkg/extproc
+EXIT_STATUS=0
+
+## wt-fix (e1e19724c35e854b1c4e2bc73d0f831c0f7d4857 + proposed diff), go version go1.25.14 darwin/amd64
+$ go test -count=1 -run 'RoutingMemory|ReplayRun|ReplayRuns' -v ./pkg/extproc
+tests passed: 33  failed: 0
+ok  	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	10.702s
+EXIT_STATUS=0

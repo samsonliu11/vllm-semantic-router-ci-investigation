@@ -1,0 +1,63 @@
+% ---------------------------------------------------------------
+\section{Evidence Index}
+\label{app:evidence}
+
+Paths are relative to \code{evidence/} in the bundle.
+The provenance classes are defined in \autoref{sec:provenance}.
+Of the 40 files, 10 are unmodified originals, 15 are redacted copies and 15 are derived files.
+
+\begingroup\footnotesize
+\begin{longtable}{@{}L{0.48}L{0.15}L{0.37}@{}}
+\caption{Evidence files.}\label{tab:evidence}\\
+\toprule
+\emph{Path} & \emph{Provenance} & \emph{Content} \\
+\midrule
+\endfirsthead
+\toprule
+\emph{Path} & \emph{Provenance} & \emph{Content} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\code{analysis/01-merge-order-8912-8994.txt} & Unmodified & Merge order of \#8912 and \#8994, run attempts of \#8994, ancestry of the commits tested \\
+\code{analysis/bare-runs-endpoint-usage.txt} & Derived & \code{git grep} for the bare runs endpoint and \code{replayRunsEver} at \sha{e1e19724c} and \sha{12de3aa74} \\
+\code{analysis/ci-configuration.txt} & Derived & Runner, Go environment, test command and the 130-entry skip list of the failed job \\
+\code{analysis/commit-timeline.txt} & Derived & Commits, ancestry checks, merge times, \#8994 run attempts; GitHub CLI hint lines removed \\
+\code{analysis/dependency-analysis.txt} & Derived & \code{go list} dependency queries at \sha{1fbd975a5} \\
+\code{ci-logs/pr-8912-metadata.json} & Unmodified & Pull request metadata (GitHub API) \\
+\code{ci-logs/pr-8994-metadata.json} & Unmodified & Pull request metadata (GitHub API) \\
+\code{ci-logs/pr-9011-metadata.json} & Unmodified & Pull request metadata (GitHub API) \\
+\code{ci-logs/pr8994-head-runs.json} & Unmodified & CI runs of the \#8994 head commit (GitHub API) \\
+\code{ci-logs/pr8994-run49527905064-attempt1-job152486337315-router-contracts.log} & Unmodified & Full log, \#8994 attempt 1, Router Contracts job \\
+\code{ci-logs/pr8994-run49527905064-attempt2-job152547205502-resolve-contracts.log} & Unmodified & Full log, \#8994 attempt 2, Resolve Contracts job \\
+\code{ci-logs/pr9011-run49555678529-job152581869335-router-contracts.log} & Unmodified & Full log of the failed \#9011 job \\
+\code{ci-logs/run-49551219067-excerpt.txt} & Derived & Checkout, Go version and failing test of the run \\
+\code{ci-logs/run-49555678529-summary.json} & Unmodified & Run summary of the failed \#9011 run (GitHub API) \\
+\code{ci-logs/run-49559104937-excerpt.txt} & Derived & Checkout, Go version and failing test of the run \\
+\code{ci-logs/run-49560531499-excerpt.txt} & Derived & Checkout, Go version and failing test of the run \\
+\code{ci-logs/run-49560943897-excerpt.txt} & Derived & Checkout, Go version and failing test of the run \\
+\code{local-runs/A1-pre8994-1a8d73d94-x10.txt} & Redacted copy & Series A, \sha{1a8d73d94}, $N=10$: 10 \pass{} \\
+\code{local-runs/A2-base-e1e19724c-x10.txt} & Redacted copy & Series A, \sha{e1e19724c}, $N=10$: 10 \fail{} \\
+\code{local-runs/A3-merge-1fbd975a5-x10.txt} & Redacted copy & Series A, \sha{1fbd975a5}, $N=10$: 10 \fail{} \\
+\code{local-runs/A4-main-12de3aa74-x10.txt} & Redacted copy & Series A, \sha{12de3aa74}, $N=10$: 10 \fail{} \\
+\code{local-runs/A5-prhead-0ba5e1e5c-x10.txt} & Redacted copy & Series A, PR head alone: stopped, no result \\
+\code{local-runs/ci-base-e1e19724c-with-fix.txt} & Derived & Fix verification on \sha{e1e19724c} \\
+\code{local-runs/main-12de3aa74-before-and-after-fix.txt} & Derived & \sha{12de3aa74} before (Series B, $N=5$) and after the fix \\
+\code{local-runs/pkg-extproc-package-and-shuffle-summary.txt} & Derived & Summary of the eight whole-package runs \\
+\code{local-runs/pkg-extproc-raw/pkg-extproc-base-pkg.log.gz} & Redacted copy & Complete \code{-v} output, whole package, \sha{e1e19724c}, default order (gzip) \\
+\code{local-runs/pkg-extproc-raw/pkg-extproc-base-shuffle-1.log.gz} & Redacted copy & Complete \code{-v} output, whole package, \sha{e1e19724c}, -shuffle=1 (gzip) \\
+\code{local-runs/pkg-extproc-raw/pkg-extproc-base-shuffle-1734270000.log.gz} & Redacted copy & Complete \code{-v} output, whole package, \sha{e1e19724c}, -shuffle=1734270000 (gzip) \\
+\code{local-runs/pkg-extproc-raw/pkg-extproc-base-shuffle-42.log.gz} & Redacted copy & Complete \code{-v} output, whole package, \sha{e1e19724c}, -shuffle=42 (gzip) \\
+\code{local-runs/pkg-extproc-raw/pkg-extproc-merge-pkg.log.gz} & Redacted copy & Complete \code{-v} output, whole package, \sha{1fbd975a5}, default order (gzip) \\
+\code{local-runs/pkg-extproc-raw/pkg-extproc-merge-shuffle-1.log.gz} & Redacted copy & Complete \code{-v} output, whole package, \sha{1fbd975a5}, -shuffle=1 (gzip) \\
+\code{local-runs/pkg-extproc-raw/pkg-extproc-merge-shuffle-1734270000.log.gz} & Redacted copy & Complete \code{-v} output, whole package, \sha{1fbd975a5}, -shuffle=1734270000 (gzip) \\
+\code{local-runs/pkg-extproc-raw/pkg-extproc-merge-shuffle-42.log.gz} & Redacted copy & Complete \code{-v} output, whole package, \sha{1fbd975a5}, -shuffle=42 (gzip) \\
+\code{local-runs/pre8994.txt} & Derived & Series B, \sha{1a8d73d94}, $N=10$ \\
+\code{local-runs/proposed-fix-as-validated-on-12de3aa74.diff} & Unmodified & The validated patch, byte-identical to \code{Proposed-Upstream-Fix.patch} \\
+\code{local-runs/repeat20.txt} & Derived & Series B, \sha{e1e19724c} and \sha{1fbd975a5}, $N=20$ \\
+\code{local-runs/targeted_base.txt} & Redacted copy & Series B, \sha{e1e19724c}, $N=1$ \\
+\code{local-runs/targeted_merge.txt} & Redacted copy & Series B, \sha{1fbd975a5}, $N=1$ \\
+\code{source/pr8994-e1e19724c-runs-list-and-test-updates.diff} & Derived & \#8994 commit message, runs-list change and its test updates \\
+\code{source/source-excerpts-e1e19724c.txt} & Derived & Numbered source excerpts with permalinks \\
+\end{longtable}
+\endgroup

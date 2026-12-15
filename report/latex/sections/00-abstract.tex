@@ -1,0 +1,9 @@
+The Router Contracts job of pull request \pr{9011}~\cite{pr9011} in vLLM Semantic Router failed because the test \code{TestAReplayRunLinksItsRoutingMemory} received an empty Replay runs list.
+This report traces the failure to the combination of two upstream changes merged on 2026-12-15, about 100~minutes apart.
+\pr{8912}~\cite{pr8912} added the test, which lists the runs of a fixture timestamped 2026-11-16; \pr{8994}~\cite{pr8994} made the runs list default to the last \qty{24}{\hour}.
+Under the tested conditions the failure is deterministic.
+The targeted test passed in 20 of 20 runs on the commit immediately before \pr{8994}, and in none of 30 on the CI base, none of 30 on the CI merge commit and none of 15 on \code{main}.
+\code{pkg/extproc} has no build or test dependency on \code{pkg/dsl}, the only package \pr{9011} changes, and the same failure appears in CI runs of unrelated pull requests.
+A one-line, test-only change makes the test request the existing \code{replayRunsEver} helper, an explicit 3650-day query window.
+It passed the targeted test in 20 of 20 runs and 33 related tests on two revisions, locally on macOS; it has not been run in Linux CI.
+No changes to \pr{9011} are indicated to resolve this specific CI failure.

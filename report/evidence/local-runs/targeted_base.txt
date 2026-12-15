@@ -1,0 +1,12 @@
+## wt-base HEAD=e1e19724c35e854b1c4e2bc73d0f831c0f7d4857 go version go1.25.14 darwin/amd64 SR_TEST_MODE=true
+$ go test -count=1 -run '^TestAReplayRunLinksItsRoutingMemory$' -v ./pkg/extproc
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+    router_routing_memory_turns_test.go:146: 
+        	Error Trace:	<worktree:base>/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+        	Error:      	Should NOT be empty, but was []
+        	Test:       	TestAReplayRunLinksItsRoutingMemory
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+FAIL
+FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	4.397s
+FAIL
+EXIT_STATUS=1

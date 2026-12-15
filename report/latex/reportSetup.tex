@@ -1,0 +1,192 @@
+% reportSetup.tex
+% Packages, styles and macros added for report SR-CI-9011. Loaded after the
+% template preamble (latexGoodPractices/preamble.tex) and style, which are
+% used as provided apart from the changes listed in technicalReportStyle.tex.
+
+%----------------------------------------
+% Fonts: T1 Latin Modern keeps the template's Computer Modern design;
+% Inconsolata (zi4) is a monospace face with a bold weight for code.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[varqu,varl,scaled=0.93]{zi4}
+% The LaTeX kernel files Inconsolata (zi4) under TS1 subset 9, so the upright
+% grave accent of upquote (TS1 slot 96, present in ts1-zi4r) would be taken
+% from Computer Modern typewriter, which is only available as a bitmap font.
+\DeclareEncodingSubset{TS1}{zi4}{0}
+\usepackage{microtype}
+
+%----------------------------------------
+% Bibliography: the template preamble loads biblatex with url=false;
+% this report's references are web resources, so their URLs are printed.
+\ExecuteBibliographyOptions{url=true}
+% Bibliography entries are set ragged right so long identifiers do not overflow.
+\renewcommand*{\bibfont}{\raggedright}
+% With sorting=none and the bibtex8 backend (both from the template preamble),
+% biblatex 3.23 keeps requesting a BibTeX rerun because its citation-order
+% check, which is meant for Biber, never matches. bibtex8 takes the citation
+% order from the .aux file, and latexmk re-runs it when that file changes, so
+% only this check is disabled. The references stay in citation order.
+\makeatletter
+\AtBeginDocument{\csundef{blx@sortingtemplate@citeorder@relevant@none}}
+\makeatother
+
+%----------------------------------------
+% Tables, lists, code and figures
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\setlist{itemsep=1pt, topsep=3pt, parsep=0pt, partopsep=0pt}
+% L{f}: ragged-right column whose cell plus padding is f times \textwidth;
+% with @{} at both table edges, fractions summing to 1 fit the text width.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{\dimexpr #1\textwidth-2\tabcolsep\relax}}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{6pt}
+\setlength{\LTcapwidth}{\textwidth}
+\renewcommand{\arraystretch}{1.12}
+
+% Identifiers and paths in running text: monospace, breakable anywhere.
+\DeclareUrlCommand\code{\urlstyle{tt}}
+% hyperref loads url without [obeyspaces], so spaces in \code would be dropped
+% ("go test" would print as "gotest"). This repeats what url.sty does for
+% [obeyspaces] and [spaces]: spaces are kept and a line may break at them.
+\makeatletter
+\begingroup \lccode`+=32 \lowercase
+ {\endgroup \def\Url@ObeySp{\Url@Edit\Url@String{ }{+}}}
+\def\Url@space{\penalty\Url@sppen\ }
+\def\Url@sppen{\UrlBreakPenalty}
+% \needspace{<length>}: start a new page if less than <length> is left on this
+% one (the measuring variant of needspace.sty's \Needspace). It adds no
+% stretchable glue, so it does not create cheap page breaks; that matters next
+% to longtable, which attaches its head and foot to whatever break is chosen.
+% A heading directly after another heading reserves no space of its own.
+\providecommand{\needspace}[1]{\par\penalty-100\begingroup
+  \setlength{\dimen@}{#1}\dimen@ii\pagegoal\advance\dimen@ii-\pagetotal
+  \ifdim\dimen@>\dimen@ii\ifdim\dimen@ii>\z@\vfil\fi\penalty-\@M\fi
+  \endgroup}
+\pretocmd{\section}{\par\if@nobreak\else\needspace{10\baselineskip}\fi}{}{}
+\pretocmd{\subsection}{\par\if@nobreak\else\needspace{8\baselineskip}\fi}{}{}
+\makeatother
+% \keeplisting[<options>]{<file>}: a short listing that is not split across pages.
+\newcommand{\keeplisting}[2][]{\par\noindent\begin{minipage}{\linewidth}%
+  \lstinputlisting[#1]{#2}\end{minipage}\par\medskip}
+
+%----------------------------------------
+% Source listings
+\definecolor{codeBackground}{RGB}{247,247,247}
+\definecolor{codeRule}{RGB}{185,185,185}
+\definecolor{codeComment}{RGB}{90,105,90}
+\definecolor{codeKeyword}{RGB}{0,51,128}
+\definecolor{codeString}{RGB}{140,30,30}
+\definecolor{codeNumber}{RGB}{130,130,130}
+\definecolor{diffAdded}{RGB}{0,100,0}
+\definecolor{diffRemoved}{RGB}{160,0,0}
+\definecolor{diffMeta}{RGB}{0,82,140}
+
+\lstdefinelanguage{Go}{
+  morekeywords={func,var,const,return,for,range,if,else,type,struct,package,
+    import,nil,true,false,map,go,select,case,defer,make,chan,interface},
+  sensitive=true,
+  morecomment=[l]{//},
+  morestring=[b]",
+}
+\lstdefinelanguage{UnifiedDiff}{
+  % listings tries the delimiters defined last first, so the file header
+  % lines (---, +++) are defined after the single-character ones.
+  morecomment=[f][\color{diffAdded}]{+},
+  morecomment=[f][\color{diffRemoved}]{-},
+  morecomment=[f][\color{codeNumber}]{diff\ },
+  morecomment=[f][\color{codeNumber}]{index\ },
+  morecomment=[f][\color{codeNumber}\bfseries]{---},
+  morecomment=[f][\color{codeNumber}\bfseries]{+++},
+  morecomment=[f][\color{diffMeta}]{@@},
+}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{codeNumber}{$\hookrightarrow$}\space},
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{codeRule},
+  backgroundcolor=\color{codeBackground},
+  framesep=3pt,
+  xleftmargin=3.4pt,
+  xrightmargin=3.4pt,
+  aboveskip=7pt,
+  belowskip=5pt,
+  tabsize=4,
+  upquote=true,
+  captionpos=t,
+  abovecaptionskip=2pt,
+  belowcaptionskip=4pt,
+}
+\lstdefinestyle{go}{
+  language=Go,
+  keywordstyle=\color{codeKeyword}\bfseries,
+  commentstyle=\color{codeComment},
+  stringstyle=\color{codeString},
+}
+\lstdefinestyle{goNumbered}{
+  style=go,
+  numbers=left,
+  numberstyle=\scriptsize\color{codeNumber},
+  numbersep=7pt,
+  xleftmargin=2.2em,
+  framexleftmargin=1.9em,
+}
+\lstdefinestyle{shell}{
+  language=bash,
+  keywordstyle=\color{codeKeyword},
+  commentstyle=\color{codeComment},
+  stringstyle=\color{codeString},
+}
+\lstdefinestyle{terminal}{}
+\lstdefinestyle{diff}{language=UnifiedDiff}
+\lstdefinestyle{prose}{
+  basicstyle=\ttfamily\small,
+  breakatwhitespace=true,
+  postbreak={},
+}
+\renewcommand{\lstlistingname}{Listing}
+\providecommand*{\lstlistingautorefname}{Listing}
+
+%----------------------------------------
+% Repository, commits, pull requests, CI runs and source permalinks
+\newcommand{\repoURL}{https://github.com/vllm-project/semantic-router}
+\newcommand{\shaPre}{1a8d73d94083c0011cad76a4eff4342aaed25dcd}
+\newcommand{\shaBase}{e1e19724c35e854b1c4e2bc73d0f831c0f7d4857}
+\newcommand{\shaMain}{12de3aa741ae8e90b40cf8bb6afaf5b11bf46580}
+\newcommand{\shaHead}{0ba5e1e5cb7f6d1c4c0abd9ddfd816ac73cba7c9}
+\newcommand{\shaTest}{bec5b20ad0b86dab4fd130f6b0aa045bedc26ee3}
+\newcommand{\shaMerge}{1fbd975a52179cc97dd19426505c7af2a44e7650}
+
+\newcommand{\commitlink}[2]{\href{\repoURL/commit/#1}{\texttt{#2}}}
+\newcommand{\cPre}{\commitlink{\shaPre}{1a8d73d94}}
+\newcommand{\cBase}{\commitlink{\shaBase}{e1e19724c}}
+\newcommand{\cMain}{\commitlink{\shaMain}{12de3aa74}}
+\newcommand{\cHead}{\commitlink{\shaHead}{0ba5e1e5c}}
+\newcommand{\cTest}{\commitlink{\shaTest}{bec5b20ad}}
+\newcommand{\cMerge}{\texttt{1fbd975a5}}
+\newcommand{\sha}[1]{\texttt{#1}}
+
+\newcommand{\pr}[1]{\href{\repoURL/pull/#1}{\##1}}
+\newcommand{\issue}[1]{\href{\repoURL/issues/#1}{\##1}}
+\newcommand{\run}[1]{\href{\repoURL/actions/runs/#1}{#1}}
+\newcommand{\job}[2]{\href{\repoURL/actions/runs/#1/job/#2}{#2}}
+
+% \srclink{file in pkg/extproc}{line anchor}{link text}, at commit e1e19724c
+\newcommand{\srcdir}{src/semantic-router/pkg/extproc}
+\newcommand{\srclink}[3]{\href{\repoURL/blob/\shaBase/\srcdir/#1\#L#2}{#3}}
+
+% Result shorthands
+\newcommand{\pass}{\textsc{pass}}
+\newcommand{\fail}{\textsc{fail}}

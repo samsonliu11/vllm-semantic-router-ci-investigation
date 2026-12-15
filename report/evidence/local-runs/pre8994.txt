@@ -1,0 +1,5 @@
+## wt-pre8994 HEAD=1a8d73d94083c0011cad76a4eff4342aaed25dcd (parent of #8994; contains #8912) go version go1.25.14 darwin/amd64
+$ go test -count=10 -run '^TestAReplayRunLinksItsRoutingMemory$' -v ./pkg/extproc
+  10 --- PASS: TestAReplayRunLinksItsRoutingMemory (0.00s)
+   1 ok  	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	5.913s
+EXIT_STATUS=0

@@ -1,0 +1,9 @@
+## label:      A5-prhead-0ba5e1e5c-x10
+## date (UTC): 2026-12-15T15:04:39Z
+## host:       macOS 14.2.1 (x86_64), Darwin 23.2.0
+## worktree:   <worktree:prhead>
+## HEAD:       0ba5e1e5cb7f6d1c4c0abd9ddfd816ac73cba7c9  [Bug] Preserve modelRef reasoning_description during DSL round trips
+## git status: 
+## toolchain:  go version go1.25.14 darwin/amd64
+## env:        GOTOOLCHAIN=go1.25.14 SR_TEST_MODE=true CGO_ENABLED=1
+$ cd src/semantic-router && go test -count=10 -run '^TestAReplayRunLinksItsRoutingMemory$' -v ./pkg/extproc

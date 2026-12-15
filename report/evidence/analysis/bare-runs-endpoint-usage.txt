@@ -1,0 +1,24 @@
+$ git grep -n '"/api/v1/observability/replays/runs"' e1e19724c35e854b1c4e2bc73d0f831c0f7d4857 -- 'src/semantic-router/pkg/extproc/*_test.go'
+e1e19724c35e854b1c4e2bc73d0f831c0f7d4857:src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:145:	require.Equal(t, 200, replayAPIJSON(t, router, "/api/v1/observability/replays/runs", &runs))
+
+$ git grep -c 'replayRunsEver' e1e19724c35e854b1c4e2bc73d0f831c0f7d4857 -- 'src/semantic-router/pkg/extproc/*_test.go'
+e1e19724c35e854b1c4e2bc73d0f831c0f7d4857:src/semantic-router/pkg/extproc/router_replay_read_cache_test.go:1
+e1e19724c35e854b1c4e2bc73d0f831c0f7d4857:src/semantic-router/pkg/extproc/router_replay_run_display_test.go:1
+e1e19724c35e854b1c4e2bc73d0f831c0f7d4857:src/semantic-router/pkg/extproc/router_replay_run_tools_test.go:1
+e1e19724c35e854b1c4e2bc73d0f831c0f7d4857:src/semantic-router/pkg/extproc/router_replay_runs_test.go:7
+e1e19724c35e854b1c4e2bc73d0f831c0f7d4857:src/semantic-router/pkg/extproc/router_replay_runs_window_test.go:1
+e1e19724c35e854b1c4e2bc73d0f831c0f7d4857:src/semantic-router/pkg/extproc/router_replay_tool_events_test.go:1
+
+$ git grep -n '"/api/v1/observability/replays/runs"' 12de3aa741ae8e90b40cf8bb6afaf5b11bf46580 -- 'src/semantic-router/pkg/extproc/*_test.go'
+12de3aa741ae8e90b40cf8bb6afaf5b11bf46580:src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:145:	require.Equal(t, 200, replayAPIJSON(t, router, "/api/v1/observability/replays/runs", &runs))
+
+$ git grep -c 'replayRunsEver' 12de3aa741ae8e90b40cf8bb6afaf5b11bf46580 -- 'src/semantic-router/pkg/extproc/*_test.go'
+12de3aa741ae8e90b40cf8bb6afaf5b11bf46580:src/semantic-router/pkg/extproc/router_replay_read_cache_test.go:1
+12de3aa741ae8e90b40cf8bb6afaf5b11bf46580:src/semantic-router/pkg/extproc/router_replay_run_display_test.go:1
+12de3aa741ae8e90b40cf8bb6afaf5b11bf46580:src/semantic-router/pkg/extproc/router_replay_run_tools_test.go:1
+12de3aa741ae8e90b40cf8bb6afaf5b11bf46580:src/semantic-router/pkg/extproc/router_replay_runs_test.go:7
+12de3aa741ae8e90b40cf8bb6afaf5b11bf46580:src/semantic-router/pkg/extproc/router_replay_runs_window_test.go:1
+12de3aa741ae8e90b40cf8bb6afaf5b11bf46580:src/semantic-router/pkg/extproc/router_replay_tool_events_test.go:1
+
+$ git log --format='%h %s' e1e19724c..12de3aa74 -- src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go src/semantic-router/pkg/extproc/router_replay_runs.go
+(empty output = no changes)

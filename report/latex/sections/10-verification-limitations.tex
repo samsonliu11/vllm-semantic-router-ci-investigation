@@ -1,0 +1,84 @@
+% ---------------------------------------------------------------
+\section{Verification and Limitations}
+\label{sec:verification}
+
+\subsection{Completed and not executed}
+
+\begin{minipage}[t]{0.48\textwidth}\raggedright
+\textbf{Completed} (all local, on macOS)
+\begin{itemize}
+\item Targeted test on four unmodified revisions, 95 runs in total (\autoref{tab:targeted}), plus two single runs.
+\item Whole \code{pkg/extproc} package on the CI base and CI merge commit, in the default and three shuffled orders.
+\item Dependency queries with \code{go list} at \sha{1fbd975a5}.
+\item Proposed fix: targeted test, 20 runs, and 33 related tests on \sha{e1e19724c} and \sha{12de3aa74}; \code{go vet} on both; \code{git apply --check} and \code{gofmt -l} on \sha{12de3aa74}.
+\item Five CI job logs checked for the same failure (\autoref{tab:crosspr}).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\raggedright
+\textbf{Not executed}
+\begin{itemize}
+\item The whole \code{pkg/extproc} package with the fix applied.
+\item \code{make test-core-unit} or \code{make check}, with or without the fix.
+\item \code{golangci-lint} on the fix.
+\item Any run on Linux, in CI or locally. The proposed fix has \emph{not} passed Linux CI.
+\item The targeted test on the PR head \sha{0ba5e1e5c} alone (run \code{A5} was stopped; the test file does not exist there).
+\item Any test at or near the inferred window boundaries.
+\end{itemize}
+\end{minipage}
+
+\subsection{Limitations}
+\begin{itemize}
+\item \textbf{Platform.}
+  Local runs used macOS 14.2.1 on x86\_64, not Linux.
+  The failure mechanism compares \code{time.Now()} with fixed fixture timestamps, which does not depend on the platform.
+  The Linux CI logs show the same failure.
+\item \textbf{Inferred boundaries.}
+  The window boundaries in \autoref{sec:boundary} are derived from the code.
+  The results establish the failure only for the dates on which it was observed, 2026-12-15.
+\item \textbf{Merge process.}
+  Whether repository settings or the merge process require re-testing against the current base was not examined.
+\item \textbf{Unrelated local failure.}
+  \code{TestFallbackHTTPDispatchTrustsTheBackendCA/system_roots} fails on macOS on both CI revisions and was not investigated further.
+\item \textbf{CI options.}
+  Local runs did not use the CI's \code{-json} output or \code{-skip} list; the skip list does not contain the failing test.
+\end{itemize}
+
+\subsection{Evidence provenance and redactions}
+\label{sec:provenance}
+
+The evidence files fall into three classes (\ref{app:evidence} lists each file):
+
+\begin{enumerate}
+\item \textbf{Unmodified originals.}
+  The three full CI job logs (\code{gh run view --log} format) and the JSON metadata returned by the GitHub API, as downloaded.
+  \code{01-merge-order-8912-8994.txt} is also unmodified; it contains no local paths.
+\item \textbf{Redacted copies.}
+  Some local outputs originally contained absolute paths of temporary directories.
+  In those files the paths are replaced by placeholders: \code{<worktree:NAME>} for a worktree root, \code{<tmp>} for the temporary directory, \code{<gobuild>} for the Go build cache, and \code{~} for the home directory.
+  \begin{itemize}
+  \item \code{A1} to \code{A5} were redacted in place after they were written.
+    Their result lines (\code{--- PASS}, \code{--- FAIL} and \code{EXIT_STATUS}) were counted before and after the redaction, and the counts were unchanged.
+  \item \code{targeted_base.txt}, \code{targeted_merge.txt} and the eight package logs in \code{pkg-extproc-raw/} were redacted as they were copied from the raw outputs.
+  \end{itemize}
+  No result, test name, timing or exit status was altered.
+  The unredacted originals are not part of this bundle.
+\item \textbf{Derived files.}
+  Excerpts and condensed summaries, written without local paths.
+  These are the CI log excerpts \code{run-<id>-excerpt.txt}, with log prefixes stripped, and the counted summaries of repeated runs (\code{pre8994.txt}, \code{repeat20.txt}, the two fix-verification files and the package-run summary).
+  They also include the source excerpts and diff, and the analysis files.
+  \code{commit-timeline.txt} also has GitHub CLI hint lines removed.
+\end{enumerate}
+
+Original project identifiers are kept unchanged, including test names and CI job names.
+For example, the package logs contain subtest names that refer to an AI coding tool's harness, which are part of the project's test suite.
+
+\paragraph{Report production.}
+This edition is typeset from LaTeX sources based on the NorLab technical report template~\cite{norlabTemplate,norlabPractices}, under its MIT License.
+\code{BUILD.md} in the bundle describes the build.
+
+\subsection{Evidence file count}
+The bundle's \code{evidence/} directory holds 40 files, identical to \code{evidence/} of the original investigation directory (checked with \code{diff -r}).
+An earlier summary gave 44 files for \code{evidence/}.
+That figure was the total of the original investigation directory, which also holds the four top-level deliverables.
+These are the Markdown report, the first PDF, the maintainer comment and the patch, and 40 + 4 = 44.
+No evidence file was added or removed.

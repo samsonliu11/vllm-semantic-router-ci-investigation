@@ -1,0 +1,33 @@
+## Merge-order analysis: #8912 vs #8994 (generated 2026-12-15T14:58:03Z)
+
+$ gh pr view 8912 --json mergedAt,mergeCommit,baseRefOid
+2026-12-15T11:49:16Z bec5b20ad0b86dab4fd130f6b0aa045bedc26ee3 base 87f3ebf9a329be124b7dbf971fe32eae0da8101b
+$ gh pr view 8994 --json mergedAt,mergeCommit,baseRefOid,headRefOid
+2026-12-15T13:27:55Z e1e19724c35e854b1c4e2bc73d0f831c0f7d4857 base c576166e3e205b71f03ec8cb8894e4b5412bf988 head 037477309c05380e6b3383fa45b382c65503edf3
+
+$ gh api repos/vllm-project/semantic-router/actions/runs/49527905064/attempts/{1,2}
+attempt 1 started 2026-12-15T11:18:55Z head_sha 037477309c05380e6b3383fa45b382c65503edf3 conclusion success
+attempt 2 started 2026-12-15T13:01:03Z head_sha 037477309c05380e6b3383fa45b382c65503edf3 conclusion success
+
+## CI checkout ref of #8994 run 49527905064 (attempt 1 Router Contracts, attempt 2 Resolve Contracts)
+2026-12-15T11:27:56.2313596Z Uses: vllm-project/semantic-router/.github/workflows/test-and-build.yml@refs/pull/8994/merge (78c5ac60802705b7825d02adce4bd33216662d3f)
+2026-12-15T13:01:09.9206349Z Uses: vllm-project/semantic-router/.github/workflows/ci-changes.yml@refs/pull/8994/merge (78c5ac60802705b7825d02adce4bd33216662d3f)
+Attempt-1 Router Contracts job 152486337315: success, 2026-12-15T11:27:52Z -> 11:38:48Z
+
+$ git log -1 --format="%H parents: %P %s" 78c5ac60802705b7825d02adce4bd33216662d3f
+78c5ac60802705b7825d02adce4bd33216662d3f parents: c576166e3e205b71f03ec8cb8894e4b5412bf988 037477309c05380e6b3383fa45b382c65503edf3 Merge 037477309c05380e6b3383fa45b382c65503edf3 into c576166e3e205b71f03ec8cb8894e4b5412bf988
+
+$ git merge-base --is-ancestor bec5b20ad c576166e3e205b71f03ec8cb8894e4b5412bf988 -> no (#8912 NOT included)
+  router_routing_memory_turns_test.go present in c576166e3: no
+$ git merge-base --is-ancestor bec5b20ad 037477309c05380e6b3383fa45b382c65503edf3 -> no (#8912 NOT included)
+  router_routing_memory_turns_test.go present in 037477309: no
+$ git merge-base --is-ancestor bec5b20ad 78c5ac60802705b7825d02adce4bd33216662d3f -> no (#8912 NOT included)
+  router_routing_memory_turns_test.go present in 78c5ac608: no
+$ git merge-base --is-ancestor bec5b20ad e1e19724c35e854b1c4e2bc73d0f831c0f7d4857 -> yes (#8912 included)
+  router_routing_memory_turns_test.go present in e1e19724c: yes
+
+$ git log --format="%h %cI %s" bec5b20ad^..e1e19724c --first-parent
+e1e19724c 2026-12-15T21:27:54+08:00 [Bug] Replay runs list: serve the last finished scan, refresh it in the background, and default to the last 24 h (#8994)
+1a8d73d94 2026-12-15T13:05:32+00:00 Fix backward pagination for vector store listings (#8963)
+e31a06d76 2026-12-15T12:48:52+00:00 [Bug] Point confidence calibration artifacts at escalate.accept.confidence.gte (#8931)
+bec5b20ad 2026-12-15T19:49:15+08:00 [Feature] Routing-memory API: each session's client protocol, each turn's failover, held tool requests and unscored reason, and the runs' routing_memory_ref (#8912)

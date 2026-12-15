@@ -1,0 +1,15 @@
+# latexmk configuration for technicalReport-9011.tex
+# pdfLaTeX, as required by the template preamble (hyperref and graphicx are
+# loaded with the pdftex option); biblatex runs with backend=bibtex8.
+$pdf_mode = 1;
+$pdflatex = 'pdflatex -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
+$bibtex = 'bibtex8 --wolfgang %O %B';
+$bibtex_use = 2;
+$out_dir = 'build';
+# bibtex8 runs inside build/; let it find references.bib in this directory.
+ensure_path('BIBINPUTS', '..');
+@default_files = ('technicalReport-9011.tex');
+# Reproducible output: fixed PDF dates (2026-12-15 00:00:00 UTC) and /ID,
+# without the build machine's time zone.
+$ENV{'SOURCE_DATE_EPOCH'} = '1797292800';
+$ENV{'FORCE_SOURCE_DATE'} = '1';

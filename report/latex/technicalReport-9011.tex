@@ -1,0 +1,93 @@
+% technicalReport-9011.tex
+%
+% Report SR-CI-9011, built on the NorLab technical report template:
+% https://github.com/norlab-ulaval/template-technicalReport
+% (commit 44052b8b261759cbc19d536acdb0114f7a4c0a34; latexGoodPractices
+% submodule 181a47e2dc13813148453dd086fe345458ad3221).
+% Template: Copyright (c) 2018 Northern Robotics Laboratory, MIT License;
+% see LICENSE and latexGoodPractices/LICENSE.
+%
+% Build (see ../BUILD.md):  latexmk technicalReport-9011.tex
+\documentclass[12pt,letterpaper,oneside]{article}
+
+\input{./latexGoodPractices/preamble}
+
+%==============================================================
+% FILL THIS SECTION
+
+\newcommand{\reportTitle}{CI Failure Investigation \textemdash{} PR \#9011}
+\newcommand{\reportSubtitle}{Root Cause Analysis of an Upstream Replay Runs Test Regression}
+\newcommand{\reportAuthors}{Samson Liu}
+\newcommand{\reportGitHub}{\href{https://github.com/samsonliu11}{@samsonliu11}}
+\newcommand{\reportAffiliation}{Independent Open Source Contributor}
+\newcommand{\reportProject}{vLLM Semantic Router}
+\newcommand{\reportID}{SR-CI-9011}
+\newcommand{\reportDate}{December 15, 2026} % investigation date
+
+\newcommand{\reportVersions}{
+1.0 & December 15, 2026 & Initial investigation report (Markdown edition)\\
+1.1 & December 15, 2026 & LaTeX edition on the NorLab template; wording and accuracy revisions
+}
+
+\newcommand{\reportInformation}{
+Project & \reportProject{} (\href{https://github.com/vllm-project/semantic-router}{vllm-project/semantic-router}) \\
+Pull request & \pr{9011} \textendash{} [Bug] Preserve modelRef reasoning\_description during DSL round trips \\
+Failed job & Run \run{49555678529}, job \job{49555678529}{152581869335}: CI / Tests / Components / Router / Router Contracts \\
+Failing test & \code{pkg/extproc}, \code{TestAReplayRunLinksItsRoutingMemory}, \code{router_routing_memory_turns_test.go:146} \\
+Report ID & \reportID{} \\
+Investigation date & \reportDate{}
+}
+
+\newcommand{\reportDisclaimer}{%
+This is an independent technical report by an open source contributor. It is
+not an official publication of, and is not endorsed by, the vLLM project, the
+Northern Robotics Laboratory (NorLab) or Universit\'e Laval. Only the
+MIT-licensed NorLab report template is reused, for its layout and
+typography.}
+
+% Change to your specific bibliography file
+\addbibresource{references.bib}
+%==============================================================
+
+% ---------------------------------------------------------------
+% Load style
+\input{technicalReportStyle.tex}
+% ---------------------------------------------------------------
+
+% Add your other packages here
+% make sure to check prembule.tex first!
+\input{reportSetup.tex}
+
+%================================================================
+\begin{document}
+\makeCustomTitle
+\thispagestyle{titlePage}
+
+% ---------------------------------------------------------------
+\begin{abstract}
+\input{sections/00-abstract}
+\end{abstract}
+
+\input{sections/01-executive-summary}
+\input{sections/02-environment}
+\input{sections/03-timeline}
+\input{sections/04-root-cause}
+\input{sections/05-methodology}
+\input{sections/06-results}
+\input{sections/07-dependencies}
+\input{sections/08-cross-pr}
+\input{sections/09-proposed-fix}
+\input{sections/10-verification-limitations}
+\input{sections/11-conclusion}
+
+% ---------------------------------------------------------------
+\appendix
+\renewcommand{\thesection}{Appendix \Alph{section}}
+\input{sections/A-reproduction-commands}
+\input{sections/B-evidence-index}
+\input{sections/C-maintainer-comment}
+
+% ---------------------------------------------------------------
+\printbibliography
+
+\end{document}

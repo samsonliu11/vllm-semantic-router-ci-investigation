@@ -1,0 +1,2 @@
+wt-base -count=20: PASS=0 FAIL=20
+wt-merge -count=20: PASS=0 FAIL=20

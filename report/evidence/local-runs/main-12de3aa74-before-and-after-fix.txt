@@ -1,0 +1,23 @@
+## wt-main HEAD=12de3aa741ae8e90b40cf8bb6afaf5b11bf46580 (current upstream main, unmodified), go version go1.25.14 darwin/amd64
+$ go test -count=5 -run '^TestAReplayRunLinksItsRoutingMemory$' -v ./pkg/extproc
+   5         	Error:      	Should NOT be empty, but was []
+   5 --- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+   2 FAIL
+   1 FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	6.558s
+EXIT_STATUS=1
+Checking patch src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go...
+git apply --check EXIT_STATUS=0
+git apply EXIT_STATUS=0
+## wt-main + proposed fix
+$ go test -count=20 -run '^TestAReplayRunLinksItsRoutingMemory$' -v ./pkg/extproc
+PASS=20 FAIL=0
+ok  	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	14.821s
+EXIT_STATUS=0
+$ go test -count=1 -run 'RoutingMemory|ReplayRun|ReplayRuns' -v ./pkg/extproc
+tests passed: 33  failed: 0
+ok  	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	10.671s
+EXIT_STATUS=0
+$ gofmt -l pkg/extproc/router_routing_memory_turns_test.go
+GOFMT_EXIT_STATUS=0 (no file listed = formatted)
+$ go vet ./pkg/extproc
+EXIT_STATUS=0

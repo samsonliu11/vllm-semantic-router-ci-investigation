@@ -1,0 +1,80 @@
+% ---------------------------------------------------------------
+% Table 1 follows the headings directly; longtable would leave them behind
+% if its header and first row did not fit on the page.
+\needspace{18\baselineskip}
+\section{Investigation Environment}
+\label{sec:environment}
+
+\subsection{Revisions}
+
+\begingroup\small
+\begin{longtable}{@{}L{0.17}L{0.44}L{0.39}@{}}
+\caption{Revisions examined. Short hashes used in this report are the first nine characters.}\label{tab:revisions}\\
+\toprule
+\emph{Role} & \emph{Commit} & \emph{Description} \\
+\midrule
+\endfirsthead
+\toprule
+\emph{Role} & \emph{Commit} & \emph{Description} \\
+\midrule
+\endhead
+Test introduced & \href{\repoURL/commit/\shaTest}{\texttt{\shaTest}} & Merge of \pr{8912}, 2026-12-15 11:49:16~UTC~\cite{commitTest} \\
+Before \pr{8994} & \href{\repoURL/commit/\shaPre}{\texttt{\shaPre}} & First parent of \sha{e1e19724c}; contains the test, not the \qty{24}{\hour} default~\cite{commitPre} \\
+CI upstream base & \href{\repoURL/commit/\shaBase}{\texttt{\shaBase}} & Merge of \pr{8994}, 2026-12-15 13:27:55~UTC~\cite{commitBase} \\
+PR \#9011 head & \href{\repoURL/commit/\shaHead}{\texttt{\shaHead}} & Parent \sha{5279caf45}, which predates \pr{8912} \\
+CI merge commit & \texttt{\shaMerge} & GitHub's merge of \sha{0ba5e1e5c} into \sha{e1e19724c}, checked out by the failed job at 13:52:28~UTC \\
+Upstream \code{main} & \href{\repoURL/commit/\shaMain}{\texttt{\shaMain}} & \code{main} at the time of investigation (merge of \pr{9003})~\cite{commitMain} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{CI configuration}
+The values in \autoref{tab:ci} are taken from the log of the failed job~\cite{run9011}, as recorded in \code{evidence/analysis/ci-configuration.txt}.
+
+\begingroup\small
+\begin{longtable}{@{}L{0.2}L{0.8}@{}}
+\caption{CI configuration of job 152581869335.}\label{tab:ci}\\
+\toprule
+\emph{Item} & \emph{Value} \\
+\midrule
+\endfirsthead
+\toprule
+\emph{Item} & \emph{Value} \\
+\midrule
+\endhead
+Runner & GitHub-hosted \code{ubuntu-24.04}; Ubuntu 24.04.5 LTS, image version 20261129.29.1 \\
+Go & \code{go1.25.14 linux/amd64}; \code{GOOS=linux}, \code{GOARCH=amd64}, \code{CGO_ENABLED=1}, \code{GOFLAGS=''} \\
+Step environment & \code{CI=true}, \code{SR_TEST_MODE=true}, \code{CI_RUNNER_ENVIRONMENT=github-hosted} \\
+Test step & \code{make test-core-unit}, which runs \code{tools/ci/run_core_tests.py}, which runs \code{go test -json -count=1 -timeout=20m -skip '^(...)$'} over 120 packages \\
+Skip list & 130 test names; \code{TestAReplayRunLinksItsRoutingMemory} is not among them \\
+Selection note & \code{Core test selection (shadow): 5 of 120 packages selected}; the failure is reported as outside the selection \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\needspace{12\baselineskip}
+\subsection{Local reproduction environment}
+
+\begingroup\small
+\begin{longtable}{@{}L{0.2}L{0.8}@{}}
+\caption{Local reproduction environment.}\label{tab:local}\\
+\toprule
+\emph{Item} & \emph{Value} \\
+\midrule
+\endfirsthead
+\toprule
+\emph{Item} & \emph{Value} \\
+\midrule
+\endhead
+Operating system & macOS 14.2.1 (23C71), x86\_64 (Darwin 23.2.0) \\
+Go & \code{go1.25.14 darwin/amd64}, selected with \code{GOTOOLCHAIN=go1.25.14} \\
+Environment & \code{SR_TEST_MODE=true}, \code{CGO_ENABLED=1}; \code{GOFLAGS} unset \\
+Isolation & One detached temporary \code{git worktree} per revision, outside the contributor's working tree; neither that tree nor the published branch of \pr{9011} was modified \\
+Date of runs & 2026-12-15 (UTC), the same day as the CI runs \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Local runs differ from CI in three respects.
+They used \code{go test -v} rather than \code{-json}, they selected the test with \code{-run} for targeted runs, and they used no \code{-skip} list.
+None of these differences affects the failing test: the CI skip list does not contain it, and output format does not change test behaviour.

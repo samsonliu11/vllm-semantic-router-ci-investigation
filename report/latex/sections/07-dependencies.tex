@@ -1,0 +1,33 @@
+% ---------------------------------------------------------------
+\section{Dependency Analysis}
+\label{sec:dependencies}
+
+The eight files changed by \pr{9011} are all in package \code{src/semantic-router/pkg/dsl}.
+They are \code{ast.go}, \code{ast_json.go}, \code{compiler_routes.go}, \code{decompiler_convert.go}, \code{decompiler_decisions.go} and \code{parser.go}, and the tests \code{model_ref_reasoning_description_test.go} and \code{reference_config_roundtrip_test.go}.
+
+\autoref{lst:golist} shows the dependency queries.
+They were run on the CI merge commit \cMerge{} with Go~1.25.14 (\code{evidence/analysis/dependency-analysis.txt}).
+
+\noindent\begin{minipage}{\linewidth}
+\begin{lstlisting}[style=terminal, caption={Build and test dependencies of \texttt{pkg/extproc} at \texttt{1fbd975a5}.}, label=lst:golist]
+$ go list -deps -test ./pkg/extproc | grep -c .
+770
+$ go list -deps -test ./pkg/extproc | grep '/pkg/dsl'
+(no output; grep exit status 1 = no match)
+$ go list -f '{{.ImportPath}}: {{join .Imports " "}} {{join .TestImports " "}} {{join .XTestImports " "}}' ./pkg/extproc \
+    | tr ' ' '\n' | grep -c '/pkg/dsl'
+0
+\end{lstlisting}
+\end{minipage}
+\medskip
+
+\begin{itemize}
+\item The first two queries list the 770 packages that the \code{pkg/extproc} test build depends on, directly or transitively, including test-only imports.
+  None of them is \code{pkg/dsl}.
+\item The third query finds no direct import of \code{pkg/dsl} in the package's imports, test imports or external test imports.
+\item Within the router module, the only packages whose build or test dependencies include \code{pkg/dsl} are \code{pkg/dsl} itself, \code{pkg/dsl/editor} and \code{pkg/nlgen}.
+\end{itemize}
+
+The \code{pkg/extproc} test binary therefore compiles no code from the files that \pr{9011} changes.
+The failing test also reads no DSL source or configuration file, because its fixture is built in memory by \code{newDisplayRunRouter}.
+The CI's own change-based selection agrees: it reports the failure as outside the five packages it selected for this change (\autoref{tab:ci}).

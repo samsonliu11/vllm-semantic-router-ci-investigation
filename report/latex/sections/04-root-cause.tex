@@ -1,0 +1,130 @@
+% ---------------------------------------------------------------
+\section{Root Cause Analysis}
+\label{sec:rootcause}
+
+All source excerpts in this section are verbatim, taken from commit \cBase{}, with their original line numbers.
+
+\subsection{The failing assertion}
+\pr{8912} added \code{TestAReplayRunLinksItsRoutingMemory} (\autoref{lst:test})~\cite{srcTest}.
+Line~145 requests the runs list without a \code{since} parameter, and line~146 is the assertion that fails.
+
+\keeplisting[style=goNumbered, firstnumber=139,
+  caption={\srclink{router_routing_memory_turns_test.go}{L139-L150}{\texttt{router\_routing\_memory\_turns\_test.go}}, lines 139--150.},
+  label=lst:test]{code/test-L139-L150.go}
+
+\subsection{Historical fixture timestamps}
+\code{newDisplayRunRouter} builds a new \code{OpenAIRouter} with an in-memory Replay store.
+It records every call at a fixed offset from one instant, 2026-11-16 09:00:00~UTC (\autoref{lst:fixture})~\cite{srcFixture}.
+
+\keeplisting[style=goNumbered, firstnumber=28,
+  caption={\srclink{router_replay_run_display_test.go}{L28-L40}{\texttt{router\_replay\_run\_display\_test.go}}, lines 28--40.},
+  label=lst:fixture]{code/fixture-L28-L40.go}
+
+The records' offsets, defined in lines 61--108 of the same file, range from \qty{0}{\second} to \qty{21}{\second}:
+
+\begin{itemize}
+\item session \code{cc-display}: offsets \qty{0}{\second} to \qty{10}{\second}, that is 09:00:00 to 09:00:10~UTC;
+\item session \code{connect-check}: one record at \qty{20}{\second}, 09:00:20~UTC;
+\item session \code{quota-only}: one record at \qty{21}{\second}, 09:00:21~UTC.
+\end{itemize}
+
+\subsection{The 24-hour default query window}
+\pr{8994}~\cite{pr8994}, which fixes \issue{8993}~\cite{issue8993}, added the default window (\autoref{lst:runswindow}).
+It also made the runs handler read every list through a scan of that window (\autoref{lst:handler})~\cite{srcRuns}.
+
+\keeplisting[style=goNumbered, firstnumber=25,
+  caption={\srclink{router_replay_runs.go}{L25-L26}{\texttt{router\_replay\_runs.go}}, lines 25--26.},
+  label=lst:runswindow]{code/runs-L25-L26.go}
+
+\keeplisting[style=goNumbered, firstnumber=56,
+  caption={\srclink{router_replay_runs.go}{L56-L70}{\texttt{router\_replay\_runs.go}}, lines 56--70: the window is applied as \texttt{since = now - window}.},
+  label=lst:handler]{code/runs-L56-L70.go}
+
+\keeplisting[style=goNumbered, firstnumber=84,
+  caption={\srclink{router_replay_runs.go}{L84-L87}{\texttt{router\_replay\_runs.go}}, lines 84--87: an empty \texttt{since} selects the default window.},
+  label=lst:parse]{code/runs-L84-L87.go}
+
+A record is kept only if its timestamp is not before \code{since} (\autoref{lst:filter}, line~363)~\cite{srcFilter}.
+Line~360 also requires a session.
+
+\keeplisting[style=goNumbered, firstnumber=360,
+  caption={\srclink{router_replay_api.go}{L355-L366}{\texttt{router\_replay\_api.go}}, lines 360--363 of the record filter.},
+  label=lst:filter]{code/filter-L360-L363.go}
+
+A day-based \code{since} value is accepted only up to 3650~days (\autoref{lst:window})~\cite{srcWindow}.
+\code{replayRunsEver} uses exactly that maximum.
+
+\keeplisting[style=goNumbered, firstnumber=93,
+  caption={\srclink{router_routing_memory_api.go}{L84-L104}{\texttt{router\_routing\_memory\_api.go}}, lines 93--97: day windows of 1 to 3650 days.},
+  label=lst:window]{code/window-L93-L97.go}
+
+\subsection{Inferred time-window boundary}
+\label{sec:boundary}
+
+The following boundary is \emph{inferred from reading the code} at \sha{e1e19724c}.
+It was not tested at or near the instants it predicts.
+
+Let $t_0 = \text{2026-11-16 09:00:00 UTC}$, and let record $i$ carry the timestamp $t_0 + \delta_i$ with $\delta_i \in [\qty{0}{\second}, \qty{21}{\second}]$.
+A scan started at time $t_s$ with window $W$ sets $\mathit{since} = t_s - W$ (\autoref{lst:handler}, line~68), and keeps record $i$ when
+\begin{equation}
+  t_0 + \delta_i \;\geq\; t_s - W .
+  \label{eq:keep}
+\end{equation}
+The runs list is therefore non-empty exactly when
+\begin{equation}
+  t_s \;\leq\; t_0 + \max_i \delta_i + W = t_0 + \qty{21}{\second} + W .
+  \label{eq:nonempty}
+\end{equation}
+
+\begin{itemize}
+\item With the default $W = \qty{24}{\hour}$, every record is kept while $t_s \leq \text{2026-11-17 09:00:00 UTC}$.
+  Only the later records are kept until 09:00:21~UTC, and the list is empty for any scan after 2026-11-17 09:00:21~UTC.
+\item With $W = 3650$~days (\code{replayRunsEver}), the list stays non-empty for scans up to 2036-11-13 09:00:21~UTC.
+\end{itemize}
+
+\emph{Observed}: every local and CI run in this report took place on 2026-12-15, when the fixture was about 29~days old.
+All of them failed on revisions with the \qty{24}{\hour} default and the bare request, which agrees with \eqref{eq:nonempty}.
+The result does not support a claim about other dates beyond this inference.
+
+\subsection{Why the two changes were not tested together}
+\pr{8994} anticipated the problem for the tests that existed on its base.
+It introduced the helper in \autoref{lst:ever}~\cite{srcRunsTest} and moved the bare-endpoint callers that read older fixtures to it.
+These are \code{router_replay_read_cache_test.go}, \code{router_replay_run_display_test.go} (the same fixture, in \code{TestReplayRunShowsWhatHappened}), \code{router_replay_run_tools_test.go}, \code{router_replay_tool_events_test.go} and \code{router_replay_runs_test.go}.
+
+\keeplisting[style=goNumbered, firstnumber=143,
+  caption={\srclink{router_replay_runs_test.go}{L143-L144}{\texttt{router\_replay\_runs\_test.go}}, lines 143--144.},
+  label=lst:ever]{code/runs-test-L143-L144.go}
+
+\code{TestAReplayRunLinksItsRoutingMemory} was not in the tree that the CI of \pr{8994} tested, \sha{78c5ac608} (\autoref{sec:timeline}).
+It arrived on \code{main} when \pr{8912} merged, after that run had started.
+At \sha{e1e19724c} and at \sha{12de3aa74}, line~145 of this test is the only request to the bare runs endpoint in the \code{pkg/extproc} tests (\code{evidence/analysis/bare-runs-endpoint-usage.txt}).
+Neither the test file nor \code{router_replay_runs.go} changed between those two commits.
+
+\subsection{Why asynchronous caching and test order do not explain the failure}
+\pr{8994} serves each window's list from its last finished scan and refreshes it in the background.
+That raises the question whether the empty list is a timing artefact.
+The code and the measurements both indicate it is not:
+
+\begin{itemize}
+\item \textbf{No state shared between tests.}
+  The scan cache is a field of each \code{OpenAIRouter} (\autoref{lst:router}, line~133)~\cite{srcRouter}.
+  \code{newDisplayRunRouter} creates a new router for every test (\autoref{lst:fixture}, line~32).
+\item \textbf{The first read waits for a finished scan.}
+  \code{get} returns a cached value only once a scan has finished (\autoref{lst:scans}, lines 52--56).
+  Otherwise it waits for the running scan (lines 57--64)~\cite{srcScans}.
+  The test's first request therefore receives a completed scan of the window.
+\item \textbf{The empty list follows from the filter.}
+  Under \eqref{eq:keep}, no record of the fixture can be kept with $W = \qty{24}{\hour}$ on 2026-12-15, however the scan is scheduled.
+\item \textbf{Measurements.}
+  The targeted test failed in all 75 runs on affected revisions, including runs of the test alone with \code{-run}.
+  Whole-package runs in the default order and with three shuffle seeds failed in the same way on both CI revisions (\autoref{sec:results}).
+\end{itemize}
+
+\keeplisting[style=goNumbered, firstnumber=129,
+  caption={\srclink{router.go}{L128-L134}{\texttt{router.go}}, lines 129--133: the scan cache is per router.},
+  label=lst:router]{code/router-L129-L133.go}
+
+\needspace{8\baselineskip}
+\lstinputlisting[style=goNumbered, firstnumber=43,
+  caption={\srclink{router_replay_window_scans.go}{L40-L70}{\texttt{router\_replay\_window\_scans.go}}, lines 43--64: the first read of a window waits for its scan.},
+  label=lst:scans]{code/scans-L43-L64.go}

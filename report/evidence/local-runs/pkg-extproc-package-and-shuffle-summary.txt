@@ -1,0 +1,49 @@
+# pkg/extproc package-level runs (go1.25.14 darwin/amd64, SR_TEST_MODE=true, CGO_ENABLED=1)
+# command: go test -count=1 -timeout=20m -v [-shuffle=N] ./pkg/extproc   (raw output: pkg-extproc-raw/pkg-extproc-<label>.log.gz)
+
+## base-pkg HEAD=e1e19724c35e854b1c4e2bc73d0f831c0f7d4857 go version go1.25.14 darwin/amd64 args: -v
+--- FAIL: TestFallbackHTTPDispatchTrustsTheBackendCA (0.74s)
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	372.000s
+EXIT_STATUS=1
+## merge-pkg HEAD=1fbd975a52179cc97dd19426505c7af2a44e7650 go version go1.25.14 darwin/amd64 args: -v
+--- FAIL: TestFallbackHTTPDispatchTrustsTheBackendCA (0.09s)
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	224.261s
+EXIT_STATUS=1
+## base-shuffle-1 HEAD=e1e19724c35e854b1c4e2bc73d0f831c0f7d4857 go version go1.25.14 darwin/amd64 args: -v -shuffle=1
+-test.shuffle 1
+--- FAIL: TestFallbackHTTPDispatchTrustsTheBackendCA (0.11s)
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	395.813s
+EXIT_STATUS=1
+## merge-shuffle-1 HEAD=1fbd975a52179cc97dd19426505c7af2a44e7650 go version go1.25.14 darwin/amd64 args: -v -shuffle=1
+-test.shuffle 1
+--- FAIL: TestFallbackHTTPDispatchTrustsTheBackendCA (0.39s)
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	291.132s
+EXIT_STATUS=1
+## base-shuffle-42 HEAD=e1e19724c35e854b1c4e2bc73d0f831c0f7d4857 go version go1.25.14 darwin/amd64 args: -v -shuffle=42
+-test.shuffle 42
+--- FAIL: TestFallbackHTTPDispatchTrustsTheBackendCA (0.29s)
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.01s)
+FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	441.125s
+EXIT_STATUS=1
+## merge-shuffle-42 HEAD=1fbd975a52179cc97dd19426505c7af2a44e7650 go version go1.25.14 darwin/amd64 args: -v -shuffle=42
+-test.shuffle 42
+--- FAIL: TestFallbackHTTPDispatchTrustsTheBackendCA (0.16s)
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	400.892s
+EXIT_STATUS=1
+## base-shuffle-1734270000 HEAD=e1e19724c35e854b1c4e2bc73d0f831c0f7d4857 go version go1.25.14 darwin/amd64 args: -v -shuffle=1734270000
+-test.shuffle 1734270000
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+--- FAIL: TestFallbackHTTPDispatchTrustsTheBackendCA (0.09s)
+FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	214.933s
+EXIT_STATUS=1
+## merge-shuffle-1734270000 HEAD=1fbd975a52179cc97dd19426505c7af2a44e7650 go version go1.25.14 darwin/amd64 args: -v -shuffle=1734270000
+-test.shuffle 1734270000
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+--- FAIL: TestFallbackHTTPDispatchTrustsTheBackendCA (0.06s)
+FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	154.634s
+EXIT_STATUS=1

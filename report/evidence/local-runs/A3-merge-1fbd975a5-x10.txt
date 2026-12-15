@@ -1,0 +1,73 @@
+## label:      A3-merge-1fbd975a5-x10
+## date (UTC): 2026-12-15T15:01:50Z
+## host:       macOS 14.2.1 (x86_64), Darwin 23.2.0
+## worktree:   <worktree:merge>
+## HEAD:       1fbd975a52179cc97dd19426505c7af2a44e7650  Merge 0ba5e1e5cb7f6d1c4c0abd9ddfd816ac73cba7c9 into e1e19724c35e854b1c4e2bc73d0f831c0f7d4857
+## git status: 
+## toolchain:  go version go1.25.14 darwin/amd64
+## env:        GOTOOLCHAIN=go1.25.14 SR_TEST_MODE=true CGO_ENABLED=1
+$ cd src/semantic-router && go test -count=10 -run '^TestAReplayRunLinksItsRoutingMemory$' -v ./pkg/extproc
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+    router_routing_memory_turns_test.go:146: 
+        	Error Trace:	<worktree:merge>/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+        	Error:      	Should NOT be empty, but was []
+        	Test:       	TestAReplayRunLinksItsRoutingMemory
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+    router_routing_memory_turns_test.go:146: 
+        	Error Trace:	<worktree:merge>/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+        	Error:      	Should NOT be empty, but was []
+        	Test:       	TestAReplayRunLinksItsRoutingMemory
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+    router_routing_memory_turns_test.go:146: 
+        	Error Trace:	<worktree:merge>/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+        	Error:      	Should NOT be empty, but was []
+        	Test:       	TestAReplayRunLinksItsRoutingMemory
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+    router_routing_memory_turns_test.go:146: 
+        	Error Trace:	<worktree:merge>/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+        	Error:      	Should NOT be empty, but was []
+        	Test:       	TestAReplayRunLinksItsRoutingMemory
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.01s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+    router_routing_memory_turns_test.go:146: 
+        	Error Trace:	<worktree:merge>/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+        	Error:      	Should NOT be empty, but was []
+        	Test:       	TestAReplayRunLinksItsRoutingMemory
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+    router_routing_memory_turns_test.go:146: 
+        	Error Trace:	<worktree:merge>/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+        	Error:      	Should NOT be empty, but was []
+        	Test:       	TestAReplayRunLinksItsRoutingMemory
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+    router_routing_memory_turns_test.go:146: 
+        	Error Trace:	<worktree:merge>/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+        	Error:      	Should NOT be empty, but was []
+        	Test:       	TestAReplayRunLinksItsRoutingMemory
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+    router_routing_memory_turns_test.go:146: 
+        	Error Trace:	<worktree:merge>/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+        	Error:      	Should NOT be empty, but was []
+        	Test:       	TestAReplayRunLinksItsRoutingMemory
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+    router_routing_memory_turns_test.go:146: 
+        	Error Trace:	<worktree:merge>/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+        	Error:      	Should NOT be empty, but was []
+        	Test:       	TestAReplayRunLinksItsRoutingMemory
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+=== RUN   TestAReplayRunLinksItsRoutingMemory
+    router_routing_memory_turns_test.go:146: 
+        	Error Trace:	<worktree:merge>/src/semantic-router/pkg/extproc/router_routing_memory_turns_test.go:146
+        	Error:      	Should NOT be empty, but was []
+        	Test:       	TestAReplayRunLinksItsRoutingMemory
+--- FAIL: TestAReplayRunLinksItsRoutingMemory (0.00s)
+FAIL
+FAIL	github.com/vllm-project/semantic-router/src/semantic-router/pkg/extproc	7.781s
+FAIL
+EXIT_STATUS=1
