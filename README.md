@@ -14,7 +14,7 @@ The Router Contracts CI job for [PR #9011](https://github.com/vllm-project/seman
 - [#8994](https://github.com/vllm-project/semantic-router/pull/8994) introduced a 24-hour default Replay runs query window.
 - Their combination excluded those fixtures, leaving `runs.Data` empty. The same assertion failed on the unmodified CI base and the CI merge commit.
 
-The proposed one-line test-only change uses the existing `replayRunsEver` endpoint (an explicit 3650-day window). It does not change production code. This is a proposed fix, not a claim of upstream acceptance or merge.
+The proposed one-line test-only change uses the existing `replayRunsEver` endpoint (an explicit 3650-day window). It does not change production code. At investigation time this was a proposed fix; see Upstream Resolution below for the subsequent upstream change.
 
 ## Recorded results
 
@@ -28,6 +28,23 @@ The proposed one-line test-only change uses the existing `replayRunsEver` endpoi
 | Investigation-time main with proposed fix | 20/20 |
 
 On each of the two patched revisions, all 33 related tests passed locally. The unmodified CI base and CI merge revision also exhibited the same failing test set under default and three shuffled whole-package runs. See the [original CI job](https://github.com/vllm-project/semantic-router/actions/runs/49555678529/job/152581869335) and [full evidence index](report/CI-Investigation-Report-9011.pdf).
+
+## Upstream Resolution
+
+The upstream regression was resolved on December 15, 2026, in [PR #9021](https://github.com/vllm-project/semantic-router/pull/9021), authored by Xunzhuo Liu, closing [issue #9020](https://github.com/vllm-project/semantic-router/issues/9020).
+
+The merged [commit `313ca5ac6e`](https://github.com/vllm-project/semantic-router/commit/313ca5ac6e72bab54cd0459af4f23bcc13ff8c2f) identifies the same interaction between #8912 and #8994 and makes the same one-line, test-only change described in this investigation:
+
+```diff
+- require.Equal(t, 200, replayAPIJSON(t, router, "/api/v1/observability/replays/runs", &runs))
++ require.Equal(t, 200, replayAPIJSON(t, router, replayRunsEver, &runs))
+```
+
+The commit is present in upstream `main` at the inspected revision [`e4f0c6516`](https://github.com/vllm-project/semantic-router/commit/e4f0c6516). This corroborates the recorded root cause and proposed fix. The upstream patch was authored separately; this case study does not claim authorship of #9021 or that the upstream change was based on this report.
+
+A second CI attempt for #9011 also reported `TestAReplayRunLinksItsRoutingMemory` as a failure outside the shadow-selected packages ([run 49555678529, attempt 2](https://github.com/vllm-project/semantic-router/actions/runs/49555678529/attempts/2)). A fresh CI run on a revision containing the upstream fix has not been verified as part of this update.
+
+The original report, evidence, and checksum manifest remain unchanged as a historical snapshot. This section records the subsequent upstream resolution.
 
 ## Engineering approach
 
@@ -64,7 +81,7 @@ The build output is `report/latex/build/technicalReport-9011.pdf` (from the repo
 
 ## Limitations and provenance
 
-The proposed fix was tested locally on Intel macOS, not Linux CI. The full extproc package with the fix, full project checks with the fix, and inferred time-window boundary cases were not executed. Some repeated-run evidence is provided as counted summaries rather than full logs. Local paths were redacted as described in the report. Conclusions are scoped to the tested revisions and the CI records examined as of December 15, 2026; no claim is made about the current upstream status.
+The proposed fix was tested locally on Intel macOS, not Linux CI. The full extproc package with the fix, full project checks with the fix, and inferred time-window boundary cases were not executed. Some repeated-run evidence is provided as counted summaries rather than full logs. Local paths were redacted as described in the report. Experimental conclusions are scoped to the tested revisions and CI records examined as of December 15, 2026. The Upstream Resolution section records a later source-code verification, not a new test run.
 
 AI-assisted tools were used during the investigation, implementation of the proposed fix, and report preparation. The evidence and recorded verification results are provided for independent scrutiny.
 
